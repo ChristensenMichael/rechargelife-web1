@@ -3,12 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Cookie-politik | RechargeLife B2B</title>
+    <meta name="description" content="Læs om hvordan b2b.rechargelife.dk anvender nødvendige og statistiske cookies (Google Tag Manager, Google Analytics og Hotjar), og hvordan du styrer dit samtykke.">
     <link rel="canonical" href="https://b2b.rechargelife.dk/cookie.html">
+
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Belleza&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
     <script>
         tailwind.config = {
             theme: {
@@ -28,7 +32,28 @@
             }
         }
     </script>
-    <link rel="icon" href="favicon.png" type="image/png">
+
+    <style>
+        .hover-underline-animation { position: relative; }
+        .hover-underline-animation::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            transform: scaleX(0);
+            height: 1px;
+            bottom: -4px;
+            left: 0;
+            background-color: #ffffff;
+            transform-origin: bottom right;
+            transition: transform 0.25s ease-out;
+        }
+        .hover-underline-animation:hover::after {
+            transform: scaleX(1);
+            transform-origin: bottom left;
+        }
+    </style>
+
+    <link rel="icon" href="/favicon.png" type="image/png">
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N9W74J6F"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
@@ -37,48 +62,561 @@
     </script>
 </head>
 <body class="bg-[#FAF9F6] text-rl-black font-sans antialiased">
-    <header class="bg-rl-darkblue shadow-md sticky top-0 z-50 h-20 flex items-center">
-        <nav class="container mx-auto px-6 flex items-center justify-between w-full">
-            <a href="index.html"><img src="pictures/Recharge Life_Large_Transparent_Variant 1.png" alt="RechargeLife Logo" class="h-16 md:h-20 object-contain"></a>
-            <a href="index.html" class="text-white text-sm hover:underline">Tilbage til forsiden</a>
-        </nav>
-    </header>
 
-    <main class="py-20">
-        <div class="container mx-auto px-6 max-w-4xl space-y-8">
-            <h1 class="font-serif text-4xl text-rl-darkblue">Cookiepolitik</h1>
-            <p class="text-sm text-rl-taupe">Sidst opdateret: November 2026</p>
-            
-            <div class="space-y-6 text-rl-black/80 leading-relaxed">
-                <h2 class="font-serif text-2xl text-rl-darkblue pt-4">1. Hvad er cookies?</h2>
-                <p>En cookie er en lille tekstfil, der lagres på din computer, tablet eller smartphone, når du besøger en hjemmeside. Cookies gør det muligt at genkende din enhed, huske dine samtykkevalg og indsamle statistik over, hvordan hjemmesiden anvendes. Cookies indeholder ikke skadelig kode som f.eks. virus[cite: 11].</p>
+<!-- PARTIAL:DA-header -->
+<!-- ======= HEADER / NAVIGATION (DA) ======= -->
+<!-- Gemmes i: _partials/DA-header.html -->
+<header class="bg-rl-darkblue shadow-md sticky top-0 z-50 border-b border-rl-darkblue/50 h-20 flex items-center">
+    <nav class="container mx-auto px-6 flex items-center justify-between w-full" aria-label="Hovednavigation">
+        <a href="/" class="flex items-center group py-2" aria-label="RechargeLife B2B forside">
+            <img src="/pictures/Recharge Life_Large_Transparent_Variant 1.png" alt="RechargeLife Logo" class="h-20 md:h-28 -ml-4 md:-ml-6 object-contain object-left transition-transform duration-300 group-hover:scale-105">
+        </a>
 
-                <h2 class="font-serif text-2xl text-rl-darkblue pt-4">2. Hvilke cookies anvender vi på b2b.rechargelife.dk?</h2>
-                <p>På denne hjemmeside bruger vi kun statistiske cookies, når du har givet dit aktive samtykke via vores cookie-banner. Vi opdeler cookies i følgende kategorier:</p>
-                
-                <div class="space-y-4 pt-2">
-                    <div class="bg-white p-6 rounded-2xl border border-rl-lightbg">
-                        <h3 class="font-semibold text-rl-darkblue text-lg mb-1">Nødvendige cookies (Teknisk funktion &amp; samtykke)</h3>
-                        <p class="text-sm text-rl-black/80">Disse cookies er påkrævede for, at hjemmesiden og vores tag-styring (<strong>Google Tag Manager</strong>) fungerer teknisk korrekt, samt for at huske dit valg i vores cookie-banner, så du ikke bliver spurgt ved hvert sideklik. Disse kræver ikke samtykke.</p>
+        <div class="hidden lg:flex items-center gap-8 font-medium text-sm text-white relative">
+            <div class="group relative py-2" id="solutions-dropdown">
+                <button id="solutions-dropdown-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="solutions-dropdown-menu" class="flex items-center gap-1 hover-underline-animation focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded cursor-pointer">
+                    Løsninger
+                    <svg class="w-4 h-4 transition-transform group-hover:rotate-180 group-focus-within:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div id="solutions-dropdown-menu" class="absolute top-full left-0 pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 z-50">
+                    <div class="bg-white border border-rl-lightbg rounded-xl shadow-xl w-64 py-2 overflow-hidden flex flex-col">
+                        <a href="/sportsklubber.html" class="px-5 py-3 text-rl-darkblue hover:bg-rl-lightbg/50 focus:bg-rl-lightbg/50 focus:outline-none transition border-b border-rl-lightbg/30">Sportsklubber</a>
+                        <a href="/medical.html" class="px-5 py-3 text-rl-darkblue hover:bg-rl-lightbg/50 focus:bg-rl-lightbg/50 focus:outline-none transition border-b border-rl-lightbg/30">Medicinske klinikker</a>
+                        <a href="/bluezonefitness.html" class="px-5 py-3 text-rl-darkblue hover:bg-rl-lightbg/50 focus:bg-rl-lightbg/50 focus:outline-none transition border-b border-rl-lightbg/30">Blue-zone fitnesscentre</a>
+                        <a href="/hotel.html" class="px-5 py-3 text-rl-darkblue hover:bg-rl-lightbg/50 focus:bg-rl-lightbg/50 focus:outline-none transition">Hotel- og konferencecentre</a>
                     </div>
+                </div>
+            </div>
 
-                    <div class="bg-white p-6 rounded-2xl border border-rl-lightbg">
-                        <h3 class="font-semibold text-rl-darkblue text-lg mb-1">Statistiske cookies (Hotjar &amp; Google Analytics)</h3>
-                        <p class="text-sm text-rl-black/80">Med dit samtykke anvender vi <strong>Hotjar</strong> (leveret af Hotjar Ltd.) og eventuelt <strong>Google Analytics</strong> (leveret af Google Ireland Ltd.) til at analysere trafik, klikmønstre og brugervenlighed i anonymiseret form. Formålet er udelukkende at forbedre hjemmesidens struktur, indhold og B2B-beregnere. Hotjar sætter bl.a. cookies som <code>_hjSessionUser_*</code> og <code>_hjSession_*</code> for at skelne mellem besøgende uden at identificere dig personligt.</p>
+            <a href="/how-it-works.html" class="hover-underline-animation">Hvordan det foregår</a>
+            <a href="/finansiering.html" class="hover-underline-animation">Finansiering</a>
+            <a href="/about.html" class="hover-underline-animation">Om RechargeLife</a>
+            <a href="/faq.html" class="hover-underline-animation">FAQ</a>
+        </div>
+
+        <div class="flex items-center gap-4 text-sm">
+            <!-- Smart sprogskifter: Skjult som standard (ingen død knap). Aktiveres automatisk af DA-footer.html, når <body data-alt-lang="/en/..."> er sat på siden -->
+            <a id="lang-switcher" href="/en/" hreflang="en" lang="en" title="Switch to English" class="hidden items-center gap-1.5 text-white font-semibold border border-white/30 rounded-full px-3 py-1.5 bg-transparent hover:bg-white/10 transition">
+                <span class="text-white/60 text-xs">DA /</span>
+                <span>EN</span>
+            </a>
+
+            <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Åbn menu" class="lg:hidden text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded ml-2 p-1">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <div id="mobile-menu" class="hidden absolute top-20 left-0 w-full bg-rl-darkblue border-t border-white/10 lg:hidden shadow-xl">
+        <div class="flex flex-col px-6 py-4 space-y-1 text-white text-lg">
+            <a href="/sportsklubber.html" class="block py-3 border-b border-white/10">Sportsklubber</a>
+            <a href="/medical.html" class="block py-3 border-b border-white/10">Medicinske klinikker</a>
+            <a href="/bluezonefitness.html" class="block py-3 border-b border-white/10">Blue-zone fitnesscentre</a>
+            <a href="/hotel.html" class="block py-3 border-b border-white/10">Hotel- og konferencecentre</a>
+            <a href="/how-it-works.html" class="block py-3 border-b border-white/10">Hvordan det foregår</a>
+            <a href="/finansiering.html" class="block py-3 border-b border-white/10">Finansiering</a>
+            <a href="/about.html" class="block py-3 border-b border-white/10">Om RechargeLife</a>
+            <a href="/faq.html" class="block py-3">FAQ</a>
+            <a id="mobile-lang-switcher" href="/en/" hreflang="en" lang="en" class="hidden py-3 border-t border-white/10 text-rl-lightblue font-semibold text-base">Switch to English (EN)</a>
+        </div>
+    </div>
+</header>
+<!-- /PARTIAL:DA-header -->
+
+<main class="py-20">
+    <div class="container mx-auto px-6 max-w-4xl space-y-8">
+        <div>
+            <span class="text-xs font-semibold uppercase tracking-[0.2em] text-rl-taupe">Juridisk information</span>
+            <h1 class="font-serif text-4xl md:text-5xl text-rl-darkblue mt-2">Cookie-politik</h1>
+            <p class="text-sm text-rl-taupe mt-2">Sidst opdateret: December 2026</p>
+        </div>
+
+        <div class="space-y-6 text-rl-black/80 leading-relaxed">
+            <h2 class="font-serif text-2xl text-rl-darkblue pt-4">1. Hvad er cookies?</h2>
+            <p>En cookie er en lille tekstfil, der lagres på din computer, tablet eller smartphone, når du besøger en hjemmeside. Cookies gør det muligt at genkende din enhed, huske dine samtykkevalg og indsamle statistik over, hvordan hjemmesiden anvendes. Cookies indeholder ikke skadelig kode som f.eks. virus.</p>
+
+            <h2 class="font-serif text-2xl text-rl-darkblue pt-4">2. Hvilke cookies anvender vi på b2b.rechargelife.dk?</h2>
+            <p>På denne hjemmeside bruger vi kun statistiske cookies, når du har givet dit aktive samtykke via vores cookie-banner. Vi opdeler cookies i følgende kategorier:</p>
+
+            <div class="space-y-4 pt-2">
+                <div class="bg-white p-6 rounded-2xl border border-rl-lightbg">
+                    <h3 class="font-semibold text-rl-darkblue text-lg mb-1">Nødvendige cookies (teknisk funktion og samtykke)</h3>
+                    <p class="text-sm text-rl-black/80">Disse cookies er påkrævede for, at hjemmesiden og vores tag-styring (<strong>Google Tag Manager</strong>) fungerer teknisk korrekt, samt for at huske dit valg i vores cookie-banner, så du ikke bliver spurgt ved hvert sideklik. Disse kræver ikke samtykke.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-rl-lightbg">
+                    <h3 class="font-semibold text-rl-darkblue text-lg mb-1">Statistiske cookies (Hotjar og Google Analytics)</h3>
+                    <p class="text-sm text-rl-black/80">Med dit samtykke anvender vi <strong>Hotjar</strong> (leveret af Hotjar Ltd.) og <strong>Google Analytics</strong> (leveret af Google Ireland Ltd.) til at analysere trafik, klikmønstre og brugervenlighed i anonymiseret form. Formålet er udelukkende at forbedre hjemmesidens struktur, indhold og B2B-beregnere. Hotjar sætter bl.a. cookies som <code>_hjSessionUser_*</code> og <code>_hjSession_*</code> for at skelne mellem besøgende uden at identificere dig personligt.</p>
+                </div>
+            </div>
+
+            <h2 class="font-serif text-2xl text-rl-darkblue pt-4">3. Sådan ændrer du samtykke eller sletter cookies</h2>
+            <p>Du kan til enhver tid ændre eller trække dit samtykke tilbage via vores samtykkeindstillinger, eller slette og blokere cookies direkte i indstillingerne på din browser (Chrome, Safari, Firefox, Edge m.fl.). Vær opmærksom på, at hvis du blokerer alle cookies, kan visse funktioner på hjemmesiden fungere mindre optimalt.</p>
+
+            <h2 class="font-serif text-2xl text-rl-darkblue pt-4">4. Kontaktoplysninger</h2>
+            <p>Hjemmesiden udbydes af Re Charge Life ApS (CVR: 45890589), Baldersvej 9, 3400 Hillerød. Har du spørgsmål til vores brug af cookies, kan du kontakte os på <a href="mailto:kontakt@rechargelife.dk" class="text-rl-darkblue underline">kontakt@rechargelife.dk</a>.</p>
+        </div>
+    </div>
+</main>
+
+<!-- PARTIAL:DA-footer -->
+<!-- ======= FOOTER (DA) ======= -->
+<!-- Gemmes i: _partials/DA-footer.html -->
+<footer class="bg-rl-darkblue text-white pt-20 pb-12 border-t border-white/10">
+    <div class="container mx-auto px-6 max-w-7xl">
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-12 text-sm text-rl-lightbg/80 font-light tracking-wide mb-12">
+
+            <!-- Kolonne 1: RechargeLife -->
+            <div>
+                <h4 class="font-serif text-lg mb-6 text-white uppercase tracking-widest">RechargeLife</h4>
+                <ul class="space-y-4">
+                    <li><a href="/about.html" class="hover:text-white transition-colors duration-200">Om RechargeLife</a></li>
+                    <li><a href="/how-it-works.html" class="hover:text-white transition-colors duration-200">Hvordan det foregår</a></li>
+                    <li><a href="/finansiering.html" class="hover:text-white transition-colors duration-200">Finansiering</a></li>
+                    <li><a href="/faq.html" class="hover:text-white transition-colors duration-200">FAQ</a></li>
+                </ul>
+            </div>
+
+            <!-- Kolonne 2: Løsninger -->
+            <div>
+                <h4 class="font-serif text-lg mb-6 text-white uppercase tracking-widest">Løsninger</h4>
+                <ul class="space-y-4">
+                    <li><a href="/sportsklubber.html" class="hover:text-white transition-colors duration-200">Sportsklubber</a></li>
+                    <li><a href="/bluezonefitness.html" class="hover:text-white transition-colors duration-200">Blue-zone fitnesscentre</a></li>
+                    <li><a href="/medical.html" class="hover:text-white transition-colors duration-200">Medicinske klinikker</a></li>
+                    <li><a href="/hotel.html" class="hover:text-white transition-colors duration-200">Hotel- og konferencecentre</a></li>
+                </ul>
+            </div>
+
+            <!-- Kolonne 3: Vilkår -->
+            <div>
+                <h4 class="font-serif text-lg mb-6 text-white uppercase tracking-widest">Vilkår</h4>
+                <ul class="space-y-4">
+                    <li><a href="/terms.html" class="hover:text-white transition-colors duration-200">Vilkår og betingelser</a></li>
+                    <li><a href="/privatlivspolitik.html" class="hover:text-white transition-colors duration-200">Privatlivspolitik</a></li>
+                    <li><a href="/cookie.html" class="hover:text-white transition-colors duration-200">Cookie-politik</a></li>
+                </ul>
+            </div>
+
+            <!-- Kolonne 4: Følg med og nyhedsbrev -->
+            <div>
+                <h4 class="font-serif text-lg mb-6 text-white uppercase tracking-widest">Følg med</h4>
+
+                <div class="flex gap-4 mb-8">
+                    <a href="https://instagram.com/rechargelifehbotdk/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition" aria-label="Instagram">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                    </a>
+                    <a href="https://facebook.com/RechargeLifeDK" target="_blank" rel="noopener noreferrer" class="hover:text-white transition" aria-label="Facebook">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                    </a>
+                    <a href="https://linkedin.com/company/rechargelife-dk" target="_blank" rel="noopener noreferrer" class="hover:text-white transition" aria-label="LinkedIn">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                    </a>
+                    <a href="tel:+4531443772" class="hover:text-white transition" aria-label="Ring til RechargeLife på +45 31 44 37 72">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                    </a>
+                </div>
+
+                <!-- Nyhedsbrev -->
+                <p class="mb-4">Tilmeld dig nyhedsbrevet, og vær blandt de første til at høre om nyheder og tilbud.</p>
+                <form action="https://formspree.io/f/mnppkeeq" method="POST" class="flex items-end pb-2 border-b border-rl-lightbg/30 mt-3">
+                    <input type="email" name="Nyhedsbrev_Email" maxlength="100" placeholder="Din e-mail" aria-label="Din e-mail til nyhedsbrev" required class="bg-transparent w-full text-white placeholder-rl-lightbg/50 focus:outline-none font-light">
+                    <button type="submit" class="uppercase text-xs font-semibold tracking-wider hover:text-white transition-colors shrink-0 ml-2">Abonnér</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- RechargeLife-universet (tværgående økosystem-bjælke) -->
+        <div class="pt-6 pb-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-rl-lightbg/75">
+            <span class="uppercase tracking-widest text-white/90 font-semibold">RechargeLife-universet</span>
+            <div class="flex flex-wrap items-center justify-center md:justify-end gap-x-6 gap-y-2">
+                <a href="https://rechargelife.dk" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Pilotklinik i Hillerød (2.0 ATA) &#8599;</a>
+                <a href="https://recoveryexpressen.dk" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">RecoveryExpressen – Hjemmeleje (1.5 ATA) &#8599;</a>
+                <a href="https://recoveryexpressen.dk/timer.html" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Gratis HBOT Session Timer &#8599;</a>
+            </div>
+        </div>
+
+        <!-- Copyright og selskabsoplysninger (E-E-A-T) -->
+        <div class="pt-6 border-t border-white/10 text-xs text-rl-lightbg/60 text-center md:text-left">
+            &copy; 2026 RechargeLife &middot; Re Charge Life ApS &middot; Baldersvej 9, 3400 Hillerød &middot; CVR: 45890589 &middot; B2B-trykkamre, leasing og driftede løsninger.
+        </div>
+    </div>
+</footer>
+
+<!-- Fælles JavaScript til Navigation, Sprogskifter, Tidslinje og Formspree AJAX -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // 1. Smart sprogskifter (DA <-> EN) baseret på <body data-alt-lang="/en/...">
+        const altLangUrl = document.body.dataset.altLang;
+        if (altLangUrl) {
+            const desktopLang = document.getElementById('lang-switcher');
+            const mobileLang = document.getElementById('mobile-lang-switcher');
+            if (desktopLang) {
+                desktopLang.setAttribute('href', altLangUrl);
+                desktopLang.classList.remove('hidden');
+                desktopLang.classList.add('flex');
+            }
+            if (mobileLang) {
+                mobileLang.setAttribute('href', altLangUrl);
+                mobileLang.classList.remove('hidden');
+                mobileLang.classList.add('block');
+            }
+        }
+
+        // 2. Mobilmenu-logik (inkl. aria-expanded, auto-luk ved klik og Escape)
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        const closeMobileMenu = () => {
+            if (!mobileMenu || !mobileBtn) return;
+            mobileMenu.classList.add('hidden');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+        };
+
+        if (mobileBtn && mobileMenu) {
+            mobileBtn.addEventListener('click', () => {
+                const isHidden = mobileMenu.classList.toggle('hidden');
+                mobileBtn.setAttribute('aria-expanded', String(!isHidden));
+            });
+
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', closeMobileMenu);
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
+                    closeMobileMenu();
+                    mobileBtn.focus();
+                }
+            });
+        }
+
+        // 3. Tilgængelighed på desktop dropdown ("Løsninger")
+        const dropdownBtn = document.getElementById('solutions-dropdown-btn');
+        const dropdownContainer = document.getElementById('solutions-dropdown');
+        if (dropdownBtn && dropdownContainer) {
+            dropdownContainer.addEventListener('mouseenter', () => dropdownBtn.setAttribute('aria-expanded', 'true'));
+            dropdownContainer.addEventListener('mouseleave', () => dropdownBtn.setAttribute('aria-expanded', 'false'));
+            dropdownContainer.addEventListener('focusin', () => dropdownBtn.setAttribute('aria-expanded', 'true'));
+            dropdownContainer.addEventListener('focusout', (e) => {
+                if (!dropdownContainer.contains(e.relatedTarget)) {
+                    dropdownBtn.setAttribute('aria-expanded', 'false');
+                }
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && dropdownContainer.contains(document.activeElement)) {
+                    dropdownBtn.setAttribute('aria-expanded', 'false');
+                    dropdownBtn.blur();
+                }
+            });
+        }
+
+        // 4. Interaktiv proces (tidslinje) logik
+        const processSteps = document.querySelectorAll('.process-step');
+        if (processSteps.length > 0) {
+            processSteps[0].classList.add('process-step-active');
+            processSteps.forEach(step => {
+                step.addEventListener('click', () => {
+                    processSteps.forEach(s => {
+                        if (s !== step) {
+                            s.classList.remove('process-step-active');
+                        }
+                    });
+                    step.classList.toggle('process-step-active');
+                });
+            });
+        }
+
+        // 5. Fælles AJAX-indsendelse kun for kontaktmodalen og footer-nyhedsbrevet (kolliderer ikke med egne sideformularer som 404)
+        const formspreeForms = document.querySelectorAll('#contact-modal form[action^="https://formspree.io"], footer form[action^="https://formspree.io"]');
+        formspreeForms.forEach(form => {
+            if (form.dataset.ajaxBound === 'true') return;
+            form.dataset.ajaxBound = 'true';
+
+            form.addEventListener('submit', async function(event) {
+                event.preventDefault();
+
+                const button = form.querySelector('button[type="submit"]');
+                const originalButtonText = button ? button.innerHTML : '';
+                if (button) {
+                    button.disabled = true;
+                    button.innerHTML = `<svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white inline-block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Sender...`;
+                }
+
+                const data = new FormData(form);
+
+                try {
+                    const response = await fetch(form.action, {
+                        method: form.method,
+                        body: data,
+                        headers: { 'Accept': 'application/json' }
+                    });
+
+                    if (response.ok) {
+                        window.dataLayer = window.dataLayer || [];
+                        const currentPage = document.title.split('|')[0].trim();
+
+                        if (form.closest('#contact-modal-content')) {
+                            window.dataLayer.push({
+                                'event': 'form_submit',
+                                'form_type': 'contact_modal',
+                                'page_source': currentPage,
+                                'site_language': 'da'
+                            });
+
+                            form.innerHTML = `
+                                <div class="text-center py-8 animate-fade-in">
+                                    <h4 class="text-rl-darkblue font-serif text-2xl mb-2">Tak for din henvendelse</h4>
+                                    <p class="text-sm font-sans text-rl-taupe mb-8">Vi vender tilbage hurtigst muligt.</p>
+                                    <div class="flex flex-col items-center justify-center">
+                                        <div class="w-12 h-12 rounded-full border-2 border-rl-lightblue/50 flex items-center justify-center mb-2">
+                                            <span id="contact-countdown" class="font-serif text-xl font-bold text-rl-darkblue">7</span>
+                                        </div>
+                                        <p class="text-[10px] text-rl-taupe uppercase tracking-widest">Lukker automatisk</p>
+                                    </div>
+                                </div>
+                            `;
+
+                            let timeLeft = 7;
+                            const countdownEl = document.getElementById('contact-countdown');
+                            const modal = document.getElementById('contact-modal');
+                            const modalContent = document.getElementById('contact-modal-content');
+
+                            const timer = setInterval(() => {
+                                timeLeft--;
+                                if (countdownEl) {
+                                    countdownEl.textContent = timeLeft;
+                                }
+                                if (timeLeft <= 0) {
+                                    clearInterval(timer);
+                                    if (modal && modalContent) {
+                                        modal.classList.add('opacity-0', 'pointer-events-none');
+                                        modal.setAttribute('aria-hidden', 'true');
+                                        modalContent.classList.remove('scale-100');
+                                        modalContent.classList.add('scale-95');
+                                        document.body.style.overflow = '';
+                                        setTimeout(() => { location.reload(); }, 500);
+                                    }
+                                }
+                            }, 1000);
+                        } else {
+                            window.dataLayer.push({
+                                'event': 'newsletter_signup',
+                                'form_type': 'footer_newsletter',
+                                'page_source': currentPage,
+                                'site_language': 'da'
+                            });
+
+                            form.innerHTML = `
+                                <div class="text-white text-sm py-2">
+                                    Tak! Du er nu tilmeldt nyhedsbrevet.
+                                </div>
+                            `;
+                            setTimeout(() => { location.reload(); }, 4000);
+                        }
+                    } else if (button) {
+                        button.disabled = false;
+                        button.innerHTML = 'Der skete en fejl. Prøv igen.';
+                        setTimeout(() => { button.innerHTML = originalButtonText; }, 4000);
+                    }
+                } catch (error) {
+                    if (button) {
+                        button.disabled = false;
+                        button.innerHTML = 'Netværksfejl. Prøv igen.';
+                        setTimeout(() => { button.innerHTML = originalButtonText; }, 4000);
+                    }
+                }
+            });
+        });
+    });
+</script>
+<!-- /PARTIAL:DA-footer -->
+<!-- PARTIAL:DA-modal -->
+<!-- ======= FAST "BLIV KONTAKTET" KNAP (DA) ======= -->
+<!-- Gemmes i: _partials/DA-modal.html -->
+<button id="open-contact-modal" type="button" aria-haspopup="dialog" aria-controls="contact-modal" class="fixed bottom-0 right-8 z-40 bg-white hover:bg-rl-lightbg text-rl-darkblue font-serif text-sm uppercase tracking-widest px-8 py-4 transition-colors duration-300 shadow-[0_-4px_20px_rgba(0,0,0,0.15)] rounded-t-lg cursor-pointer">
+    Bliv kontaktet
+</button>
+
+<!-- ======= KONTAKT MODAL (POP-UP) ======= -->
+<div id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title" aria-hidden="true" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 opacity-0 pointer-events-none transition-opacity duration-300 backdrop-blur-sm p-4">
+    <div id="contact-modal-content" class="bg-white w-full max-w-4xl flex flex-col md:flex-row shadow-2xl rounded-sm overflow-hidden transform scale-95 transition-transform duration-300 max-h-[95vh] overflow-y-auto">
+
+        <!-- Venstre: Billede af trykkammer (rod-relativ sti så den virker fra alle mapper) -->
+        <div class="hidden md:block md:w-1/2 relative">
+            <img src="/pictures/MEDITERRANEAN_multiplace_trykkammer_HPOTECHDanmark_files/multiplace-hyperbaric-chamber-mediterranean-01-scaled.jpg" alt="HPO.TECH Mediterranean multiplace-trykkammer" loading="lazy" class="w-full h-full object-cover grayscale opacity-90">
+            <div class="absolute inset-0 bg-rl-darkblue/20"></div>
+        </div>
+
+        <!-- Højre: Formular -->
+        <div class="w-full md:w-1/2 p-8 md:p-12 relative bg-[#FAF9F6]">
+            <button id="close-contact-modal" type="button" class="absolute top-6 right-6 text-rl-black/50 hover:text-rl-black focus:outline-none focus-visible:ring-2 focus-visible:ring-rl-darkblue rounded transition-colors cursor-pointer" aria-label="Luk kontaktformular">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+
+            <span class="text-xs font-semibold uppercase tracking-[0.2em] text-rl-taupe block mb-4">Kontakt</span>
+            <h3 id="contact-modal-title" class="font-serif text-3xl md:text-4xl text-rl-black mb-2">Har du nogle spørgsmål?</h3>
+            <p class="text-sm text-rl-black/70 mb-8">Skriv til os, så vender vi tilbage hurtigst muligt.</p>
+
+            <form action="https://formspree.io/f/xkjjldqw" method="POST" class="space-y-6">
+                <!-- Skjulte felter udfyldes automatisk ud fra aktuel side (eller knappens data-emne) -->
+                <input type="hidden" name="_subject" id="form-subject" value="B2B henvendelse fra RechargeLife">
+                <input type="hidden" name="Side_Kilde" id="form-page-source" value="">
+                <input type="hidden" name="Sprog" value="DA">
+
+                <div>
+                    <label for="contact-name" class="block text-xs font-bold uppercase tracking-widest text-rl-black/60 mb-2">Navn</label>
+                    <input id="contact-name" type="text" name="Navn" maxlength="100" autocomplete="name" class="w-full bg-transparent border-b border-rl-lightbg pb-2 text-rl-black focus:outline-none focus:border-rl-darkblue transition-colors" required>
+                </div>
+
+                <div>
+                    <label for="contact-company" class="block text-xs font-bold uppercase tracking-widest text-rl-black/60 mb-2">Firmanavn</label>
+                    <input id="contact-company" type="text" name="Firmanavn" maxlength="100" autocomplete="organization" class="w-full bg-transparent border-b border-rl-lightbg pb-2 text-rl-black focus:outline-none focus:border-rl-darkblue transition-colors">
+                </div>
+
+                <div class="flex gap-4">
+                    <div class="w-1/3">
+                        <label for="contact-country-code" class="block text-xs font-bold uppercase tracking-widest text-rl-black/60 mb-2">Landekode</label>
+                        <select id="contact-country-code" name="Landekode" class="w-full bg-transparent border-b border-rl-lightbg pb-2 text-rl-black focus:outline-none focus:border-rl-darkblue transition-colors cursor-pointer appearance-none">
+                            <option value="+45 DK">+45 DK</option>
+                            <option value="+46 SE">+46 SE</option>
+                            <option value="+47 NO">+47 NO</option>
+                            <option value="+49 DE">+49 DE</option>
+                        </select>
+                    </div>
+                    <div class="w-2/3">
+                        <label for="contact-phone" class="block text-xs font-bold uppercase tracking-widest text-rl-black/60 mb-2">Telefon</label>
+                        <input id="contact-phone" type="tel" name="Telefon" maxlength="20" autocomplete="tel" class="w-full bg-transparent border-b border-rl-lightbg pb-2 text-rl-black focus:outline-none focus:border-rl-darkblue transition-colors" required>
                     </div>
                 </div>
 
-                <h2 class="font-serif text-2xl text-rl-darkblue pt-4">3. Sådan ændrer du samtykke eller sletter cookies</h2>
-                <p>Du kan til enhver tid ændre eller trække dit samtykke tilbage via vores samtykkeindstillinger, eller slette og blokere cookies direkte i indstillingerne på din browser (Chrome, Safari, Firefox, Edge m.fl.)[cite: 11]. Vær opmærksom på, at hvis du blokerer alle cookies, kan visse funktioner på hjemmesiden fungere mindre optimalt.</p>
+                <div>
+                    <label for="contact-email" class="block text-xs font-bold uppercase tracking-widest text-rl-black/60 mb-2">E-mail</label>
+                    <input id="contact-email" type="email" name="Email" maxlength="100" autocomplete="email" class="w-full bg-transparent border-b border-rl-lightbg pb-2 text-rl-black focus:outline-none focus:border-rl-darkblue transition-colors" required>
+                </div>
 
-                <h2 class="font-serif text-2xl text-rl-darkblue pt-4">4. Kontaktoplysninger</h2>
-                <p>Hjemmesiden udbydes af Re Charge Life ApS (CVR: 45890589), Baldersvej 9, 3400 Hillerød[cite: 12]. Har du spørgsmål til vores brug af cookies, kan du kontakte os på <a href="mailto:kontakt@rechargelife.dk" class="text-rl-darkblue underline">kontakt@rechargelife.dk</a>[cite: 12].</p>
-            </div>
+                <div>
+                    <label for="contact-comment" class="block text-xs font-bold uppercase tracking-widest text-rl-black/60 mb-2">Kommentar</label>
+                    <textarea id="contact-comment" name="Kommentar" rows="3" maxlength="1000" placeholder="Skriv dit spørgsmål her" class="w-full bg-transparent border-b border-rl-lightbg pb-2 text-rl-black focus:outline-none focus:border-rl-darkblue transition-colors resize-none placeholder-rl-lightbg text-sm"></textarea>
+                </div>
+
+                <button type="submit" class="w-full bg-rl-darkblue hover:bg-rl-black text-white font-serif text-sm uppercase tracking-widest py-4 transition-colors duration-300 mt-4 cursor-pointer">
+                    Kontakt mig
+                </button>
+            </form>
         </div>
-    </main>
+    </div>
+</div>
 
-    <footer class="bg-rl-darkblue text-white pt-12 pb-8 border-t border-white/10 text-center text-xs">
-        &copy; 2026 RechargeLife - Beyond Living. CVR: 45890589[cite: 11].
-    </footer>
+<!-- JavaScript til Kontakt Modal (inkl. .js-open-contact, data-emne, FAQ-knapper, Escape-to-close og focus trap) -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const openBtn = document.getElementById('open-contact-modal');
+        const closeBtn = document.getElementById('close-contact-modal');
+        const modal = document.getElementById('contact-modal');
+        const modalContent = document.getElementById('contact-modal-content');
+        const subjectInput = document.getElementById('form-subject');
+        const sourceInput = document.getElementById('form-page-source');
+
+        const pageTitle = document.title ? document.title.split('|')[0].trim() : 'B2B-side';
+        const pagePath = window.location.pathname || '/';
+        const defaultSubject = `B2B henvendelse fra: ${pageTitle}`;
+        const defaultSource = `${pageTitle} (${pagePath})`;
+
+        if (subjectInput) subjectInput.value = defaultSubject;
+        if (sourceInput) sourceInput.value = defaultSource;
+
+        if (!modal || !modalContent) return;
+
+        let lastFocusedElement = null;
+        const focusableSelector = 'a[href], button:not([disabled]), textarea:not([disabled]), input:not([type="hidden"]):not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+        const openModal = (triggerEl, customSubject) => {
+            if (subjectInput) {
+                subjectInput.value = customSubject || defaultSubject;
+            }
+            if (sourceInput) {
+                sourceInput.value = defaultSource;
+            }
+
+            lastFocusedElement = triggerEl || document.activeElement;
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            modal.setAttribute('aria-hidden', 'false');
+            modalContent.classList.remove('scale-95');
+            modalContent.classList.add('scale-100');
+            document.body.style.overflow = 'hidden';
+
+            const firstField = modal.querySelector('#contact-name') || modal.querySelector(focusableSelector);
+            if (firstField) {
+                setTimeout(() => firstField.focus(), 50);
+            }
+        };
+
+        const closeModal = () => {
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            modal.setAttribute('aria-hidden', 'true');
+            modalContent.classList.remove('scale-100');
+            modalContent.classList.add('scale-95');
+            document.body.style.overflow = '';
+
+            if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+                lastFocusedElement.focus();
+            }
+        };
+
+        if (openBtn) {
+            openBtn.addEventListener('click', () => openModal(openBtn));
+        }
+
+        // Binder automatisk alle CTA-knapper på tværs af B2B-siderne (inkl. .js-open-contact med data-emne samt FAQ-knapper)
+        const triggerSelector = '.js-open-contact, [data-open-contact-modal], .open-contact-modal, #open-contact-modal-2, #trigger-contact-from-faq';
+        document.querySelectorAll(triggerSelector).forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const customSubject = btn.getAttribute('data-emne') || btn.getAttribute('data-subject') || '';
+                openModal(btn, customSubject);
+            });
+        });
+
+        if (closeBtn) {
+            closeBtn.addEventListener('click', closeModal);
+        }
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Escape-to-close og Focus Trap inde i modalen
+        document.addEventListener('keydown', (e) => {
+            if (modal.getAttribute('aria-hidden') === 'true') return;
+
+            if (e.key === 'Escape') {
+                e.preventDefault();
+                closeModal();
+                return;
+            }
+
+            if (e.key === 'Tab') {
+                const focusables = Array.from(modal.querySelectorAll(focusableSelector));
+                if (focusables.length === 0) return;
+                const first = focusables[0];
+                const last = focusables[focusables.length - 1];
+
+                if (e.shiftKey && document.activeElement === first) {
+                    e.preventDefault();
+                    last.focus();
+                } else if (!e.shiftKey && document.activeElement === last) {
+                    e.preventDefault();
+                    first.focus();
+                }
+            }
+        });
+    });
+</script>
+<!-- /PARTIAL:DA-modal -->
 </body>
 </html>

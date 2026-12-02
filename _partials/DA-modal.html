@@ -1,0 +1,183 @@
+<!-- ======= FAST "BLIV KONTAKTET" KNAP (DA) ======= -->
+<!-- Gemmes i: _partials/DA-modal.html -->
+<button id="open-contact-modal" type="button" aria-haspopup="dialog" aria-controls="contact-modal" class="fixed bottom-0 right-8 z-40 bg-white hover:bg-rl-lightbg text-rl-darkblue font-serif text-sm uppercase tracking-widest px-8 py-4 transition-colors duration-300 shadow-[0_-4px_20px_rgba(0,0,0,0.15)] rounded-t-lg cursor-pointer">
+    Bliv kontaktet
+</button>
+
+<!-- ======= KONTAKT MODAL (POP-UP) ======= -->
+<div id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title" aria-hidden="true" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 opacity-0 pointer-events-none transition-opacity duration-300 backdrop-blur-sm p-4">
+    <div id="contact-modal-content" class="bg-white w-full max-w-4xl flex flex-col md:flex-row shadow-2xl rounded-sm overflow-hidden transform scale-95 transition-transform duration-300 max-h-[95vh] overflow-y-auto">
+
+        <!-- Venstre: Billede af trykkammer (rod-relativ sti så den virker fra alle mapper) -->
+        <div class="hidden md:block md:w-1/2 relative">
+            <img src="/pictures/MEDITERRANEAN_multiplace_trykkammer_HPOTECHDanmark_files/multiplace-hyperbaric-chamber-mediterranean-01-scaled.jpg" alt="HPO.TECH Mediterranean multiplace-trykkammer" loading="lazy" class="w-full h-full object-cover grayscale opacity-90">
+            <div class="absolute inset-0 bg-rl-darkblue/20"></div>
+        </div>
+
+        <!-- Højre: Formular -->
+        <div class="w-full md:w-1/2 p-8 md:p-12 relative bg-[#FAF9F6]">
+            <button id="close-contact-modal" type="button" class="absolute top-6 right-6 text-rl-black/50 hover:text-rl-black focus:outline-none focus-visible:ring-2 focus-visible:ring-rl-darkblue rounded transition-colors cursor-pointer" aria-label="Luk kontaktformular">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+
+            <span class="text-xs font-semibold uppercase tracking-[0.2em] text-rl-taupe block mb-4">Kontakt</span>
+            <h3 id="contact-modal-title" class="font-serif text-3xl md:text-4xl text-rl-black mb-2">Har du nogle spørgsmål?</h3>
+            <p class="text-sm text-rl-black/70 mb-8">Skriv til os, så vender vi tilbage hurtigst muligt.</p>
+
+            <form action="https://formspree.io/f/xkjjldqw" method="POST" class="space-y-6">
+                <!-- Skjulte felter udfyldes automatisk ud fra aktuel side (eller knappens data-emne) -->
+                <input type="hidden" name="_subject" id="form-subject" value="B2B henvendelse fra RechargeLife">
+                <input type="hidden" name="Side_Kilde" id="form-page-source" value="">
+                <input type="hidden" name="Sprog" value="DA">
+
+                <div>
+                    <label for="contact-name" class="block text-xs font-bold uppercase tracking-widest text-rl-black/60 mb-2">Navn</label>
+                    <input id="contact-name" type="text" name="Navn" maxlength="100" autocomplete="name" class="w-full bg-transparent border-b border-rl-lightbg pb-2 text-rl-black focus:outline-none focus:border-rl-darkblue transition-colors" required>
+                </div>
+
+                <div>
+                    <label for="contact-company" class="block text-xs font-bold uppercase tracking-widest text-rl-black/60 mb-2">Firmanavn</label>
+                    <input id="contact-company" type="text" name="Firmanavn" maxlength="100" autocomplete="organization" class="w-full bg-transparent border-b border-rl-lightbg pb-2 text-rl-black focus:outline-none focus:border-rl-darkblue transition-colors">
+                </div>
+
+                <div class="flex gap-4">
+                    <div class="w-1/3">
+                        <label for="contact-country-code" class="block text-xs font-bold uppercase tracking-widest text-rl-black/60 mb-2">Landekode</label>
+                        <select id="contact-country-code" name="Landekode" class="w-full bg-transparent border-b border-rl-lightbg pb-2 text-rl-black focus:outline-none focus:border-rl-darkblue transition-colors cursor-pointer appearance-none">
+                            <option value="+45 DK">+45 DK</option>
+                            <option value="+46 SE">+46 SE</option>
+                            <option value="+47 NO">+47 NO</option>
+                            <option value="+49 DE">+49 DE</option>
+                        </select>
+                    </div>
+                    <div class="w-2/3">
+                        <label for="contact-phone" class="block text-xs font-bold uppercase tracking-widest text-rl-black/60 mb-2">Telefon</label>
+                        <input id="contact-phone" type="tel" name="Telefon" maxlength="20" autocomplete="tel" class="w-full bg-transparent border-b border-rl-lightbg pb-2 text-rl-black focus:outline-none focus:border-rl-darkblue transition-colors" required>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="contact-email" class="block text-xs font-bold uppercase tracking-widest text-rl-black/60 mb-2">E-mail</label>
+                    <input id="contact-email" type="email" name="Email" maxlength="100" autocomplete="email" class="w-full bg-transparent border-b border-rl-lightbg pb-2 text-rl-black focus:outline-none focus:border-rl-darkblue transition-colors" required>
+                </div>
+
+                <div>
+                    <label for="contact-comment" class="block text-xs font-bold uppercase tracking-widest text-rl-black/60 mb-2">Kommentar</label>
+                    <textarea id="contact-comment" name="Kommentar" rows="3" maxlength="1000" placeholder="Skriv dit spørgsmål her" class="w-full bg-transparent border-b border-rl-lightbg pb-2 text-rl-black focus:outline-none focus:border-rl-darkblue transition-colors resize-none placeholder-rl-lightbg text-sm"></textarea>
+                </div>
+
+                <button type="submit" class="w-full bg-rl-darkblue hover:bg-rl-black text-white font-serif text-sm uppercase tracking-widest py-4 transition-colors duration-300 mt-4 cursor-pointer">
+                    Kontakt mig
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript til Kontakt Modal (inkl. .js-open-contact, data-emne, FAQ-knapper, Escape-to-close og focus trap) -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const openBtn = document.getElementById('open-contact-modal');
+        const closeBtn = document.getElementById('close-contact-modal');
+        const modal = document.getElementById('contact-modal');
+        const modalContent = document.getElementById('contact-modal-content');
+        const subjectInput = document.getElementById('form-subject');
+        const sourceInput = document.getElementById('form-page-source');
+
+        const pageTitle = document.title ? document.title.split('|')[0].trim() : 'B2B-side';
+        const pagePath = window.location.pathname || '/';
+        const defaultSubject = `B2B henvendelse fra: ${pageTitle}`;
+        const defaultSource = `${pageTitle} (${pagePath})`;
+
+        if (subjectInput) subjectInput.value = defaultSubject;
+        if (sourceInput) sourceInput.value = defaultSource;
+
+        if (!modal || !modalContent) return;
+
+        let lastFocusedElement = null;
+        const focusableSelector = 'a[href], button:not([disabled]), textarea:not([disabled]), input:not([type="hidden"]):not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+        const openModal = (triggerEl, customSubject) => {
+            if (subjectInput) {
+                subjectInput.value = customSubject || defaultSubject;
+            }
+            if (sourceInput) {
+                sourceInput.value = defaultSource;
+            }
+
+            lastFocusedElement = triggerEl || document.activeElement;
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            modal.setAttribute('aria-hidden', 'false');
+            modalContent.classList.remove('scale-95');
+            modalContent.classList.add('scale-100');
+            document.body.style.overflow = 'hidden';
+
+            const firstField = modal.querySelector('#contact-name') || modal.querySelector(focusableSelector);
+            if (firstField) {
+                setTimeout(() => firstField.focus(), 50);
+            }
+        };
+
+        const closeModal = () => {
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            modal.setAttribute('aria-hidden', 'true');
+            modalContent.classList.remove('scale-100');
+            modalContent.classList.add('scale-95');
+            document.body.style.overflow = '';
+
+            if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+                lastFocusedElement.focus();
+            }
+        };
+
+        if (openBtn) {
+            openBtn.addEventListener('click', () => openModal(openBtn));
+        }
+
+        // Binder automatisk alle CTA-knapper på tværs af B2B-siderne (inkl. .js-open-contact med data-emne samt FAQ-knapper)
+        const triggerSelector = '.js-open-contact, [data-open-contact-modal], .open-contact-modal, #open-contact-modal-2, #trigger-contact-from-faq';
+        document.querySelectorAll(triggerSelector).forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const customSubject = btn.getAttribute('data-emne') || btn.getAttribute('data-subject') || '';
+                openModal(btn, customSubject);
+            });
+        });
+
+        if (closeBtn) {
+            closeBtn.addEventListener('click', closeModal);
+        }
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Escape-to-close og Focus Trap inde i modalen
+        document.addEventListener('keydown', (e) => {
+            if (modal.getAttribute('aria-hidden') === 'true') return;
+
+            if (e.key === 'Escape') {
+                e.preventDefault();
+                closeModal();
+                return;
+            }
+
+            if (e.key === 'Tab') {
+                const focusables = Array.from(modal.querySelectorAll(focusableSelector));
+                if (focusables.length === 0) return;
+                const first = focusables[0];
+                const last = focusables[focusables.length - 1];
+
+                if (e.shiftKey && document.activeElement === first) {
+                    e.preventDefault();
+                    last.focus();
+                } else if (!e.shiftKey && document.activeElement === last) {
+                    e.preventDefault();
+                    first.focus();
+                }
+            }
+        });
+    });
+</script>
