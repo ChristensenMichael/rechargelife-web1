@@ -1,0 +1,89 @@
+name: Tjek eksterne billedlinks
+
+on:
+  schedule:
+    # Kører hver dag kl. 07:00 UTC (08:00 dansk vintertid / 09:00 sommertid)
+    - cron: '0 7 * * *'
+  workflow_dispatch: # Gør det muligt at køre tjekket manuelt under fanen "Actions"
+
+jobs:
+  check-images:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Hent repository-filer
+        uses: actions/checkout@v4
+
+      - name: Tjek eksterne billedlinks i HTML-filer
+        id: check
+        shell: python
+        run: |
+          import os
+          import re
+          import urllib.request
+          import urllib.error
+
+          img_pattern = re.compile(r'<img[^>]+src=["\'](https?://[^"\']+)["\']', re.IGNORECASE)
+          headers = {'User-Agent': 'Mozilla/5.0 (compatible; LinkChecker/1.0)'}
+          broken = []
+          checked_cache = {}
+
+          for root, _, files in os.walk('.'):
+              if '.git' in root:
+                  continue
+              for filename in files:
+                  if not filename.endswith('.html'):
+                      continue
+                  filepath = os.path.join(root, filename)
+                  with open(filepath, 'r', encoding='utf-8', errors='ignore') as f:
+                      content = f.read()
+
+                  for url in set(img_pattern.findall(content)):
+                      if url not in checked_cache:
+                          status = "OK"
+                          for method in ('HEAD', 'GET'):
+                              req = urllib.request.Request(url, headers=headers, method=method)
+                              try:
+                                  with urllib.request.urlopen(req, timeout=10) as resp:
+                                      if resp.status < 400:
+                                          status = "OK"
+                                          break
+                                      status = f"HTTP {resp.status}"
+                              except urllib.error.HTTPError as e:
+                                  # Hvis serveren afviser HEAD (405/403), prøv GET
+                                  if method == 'HEAD' and e.code in (403, 405):
+                                      continue
+                                  status = f"HTTP {e.code}"
+                                  break
+                              except Exception as e:
+                                  status = f"Fejl ({e})"
+                                  break
+                          checked_cache[url] = status
+
+                      if checked_cache[url] != "OK":
+                          broken.append(f"- Fil: {filepath}\n  URL: {url}\n  Status: {checked_cache[url]}")
+
+          if broken:
+              report = "Følgende eksterne billedlinks fejlede ved dagens tjek:\n\n" + "\n\n".join(broken)
+              with open("broken_images.txt", "w", encoding="utf-8") as f:
+                  f.write(report)
+              with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+                  out.write("has_broken=true\n")
+              print(report)
+          else:
+              with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+                  out.write("has_broken=false\n")
+              print("Alle eksterne billedlinks er OK.")
+
+      - name: Send e-mail ved knækkede links
+        if: steps.check.outputs.has_broken == 'true'
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: ${{ secrets.MAIL_SERVER }}
+          server_port: ${{ secrets.MAIL_PORT }}
+          username: ${{ secrets.MAIL_USERNAME }}
+          password: ${{ secrets.MAIL_PASSWORD }}
+          subject: "Advarsel: Knækkede billedlinks på hjemmesiden"
+          to: ${{ secrets.MAIL_TO }}
+          from: ${{ secrets.MAIL_FROM }}
+          body: file://broken_images.txt
