@@ -18,11 +18,12 @@ jobs:
         id: check
         shell: python
         run: |
+          import html
           import os
           import re
           import urllib.request
           import urllib.error
-
+          
           img_pattern = re.compile(r'<img[^>]+src=["\'](https?://[^"\']+)["\']', re.IGNORECASE)
           headers = {'User-Agent': 'Mozilla/5.0 (compatible; LinkChecker/1.0)'}
           broken = []
@@ -38,7 +39,8 @@ jobs:
                   with open(filepath, 'r', encoding='utf-8', errors='ignore') as f:
                       content = f.read()
 
-                  for url in set(img_pattern.findall(content)):
+                  for raw_url in set(img_pattern.findall(content)):
+                      url = html.unescape(raw_url)
                       if url not in checked_cache:
                           status = "OK"
                           for method in ('HEAD', 'GET'):
