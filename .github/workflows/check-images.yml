@@ -75,9 +75,9 @@ jobs:
                   out.write("has_broken=false\n")
               print("Alle eksterne billedlinks er OK.")
 
-          - name: Send e-mail ved knækkede links
-            if: steps.check.outputs.has_broken == 'true'
-            uses: dawidd6/action-send-mail@v24
+      - name: Send e-mail ved knækkede links
+        if: steps.check.outputs.has_broken == 'true'
+        uses: dawidd6/action-send-mail@v24
         with:
           server_address: ${{ secrets.MAIL_SERVER }}
           server_port: ${{ secrets.MAIL_PORT }}
