@@ -14,6 +14,7 @@
 
 .EXAMPLE
     .\build.ps1
+    # powershell -ExecutionPolicy Bypass -File .\build.ps1
     Opdaterer alle HTML-filer med de nyeste partials.
 
 .EXAMPLE
