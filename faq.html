@@ -9,8 +9,7 @@
     <title>FAQ - Ofte Stillede Spørgsmål om Trykkamre | RechargeLife</title>
     <meta name="description" content="Få svar på de hyppigste spørgsmål om etablering af trykkammer-faciliteter (HBOT). Læs om pladskrav, certificering, leasing (OPEX), drift og sikkerhed.">
 
-    <!-- Canonical tag (Forhindrer duplicate content) -->
-    <link rel="canonical" href="https://b2b.rechargelife.dk/faq.html">
+    <!-- Canonical & hreflang tags -->
 
     <!-- ========================================== -->
     <!-- 2. OPEN GRAPH META-TAGS (LinkedIn/Facebook)-->
@@ -19,7 +18,7 @@
     <meta property="og:description" content="Få svar på de hyppigste spørgsmål om etablering af trykkammer-faciliteter (HBOT).">
     <meta property="og:url" content="https://b2b.rechargelife.dk/faq.html">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="https://b2b.rechargelife.dk/pictures/multikammer.png"> 
+    <meta property="og:image" content="https://www.hpotech.com/wp-content/uploads/2024/02/hyperbaric-chamber-mediterranean-header-1024x795.webp">
 
     <!-- ========================================== -->
     <!-- 3. JSON-LD SCHEMA MARKUP (Google Rich Snippets) -->
@@ -53,10 +52,10 @@
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "Hvor meget plads kræver et multiplace trykkammer?",
+              "name": "Hvor meget plads kræver et trykkammer?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Mindre end du tror. Vores mest populære model, det 4-personers Mediterranean, kræver et rum på minimum 5,5 x 2,8 meter. Udstyret leveres modulært (max 790mm bredde) og kan bæres ind gennem almindelige døråbninger uden at skulle rive vægge ned."
+                "text": "Mindre end du tror. Et 1-persons kammer som HPO.TECH Zeugma kan ofte integreres i et rum på ca. 15 m², mens vores 4-personers Mediterranean multiplace-model typisk kræver et rum på minimum 5,5 x 2,8 meter. Udstyret leveres modulært (max 790 mm bredde) og kan bæres ind gennem almindelige døråbninger uden at skulle rive vægge ned."
               }
             },
             {
@@ -72,7 +71,7 @@
               "name": "Hvor hurtigt er anlægget tjent hjem (ROI)?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Det afhænger af jeres branche. For sportsklubber dækkes leasingydelsen ofte alene ved at halvere skadesperioden for én enkelt topspiller. For hoteller, fitnesscentre og klinikker kan et salg på blot 2–4 add-on sessioner om dagen eller en lille gruppe VIP-medlemmer dække driftsudgiften."
+                "text": "Det afhænger af jeres branche. For sportsklubber vurderes leasingydelsen typisk op imod spillertilgængelighed og færre skadesdage i truppen. For hoteller, fitnesscentre og klinikker kan et salg på blot 2–4 add-on sessioner om dagen eller en lille gruppe VIP-medlemmer dække driftsudgiften."
               }
             },
             {
@@ -127,7 +126,8 @@
         }
       ]
     }
-    </script>    
+    </script>
+
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -152,14 +152,14 @@
             }
         }
     </script>
-    
+
     <style>
         .hover-underline-animation { position: relative; }
         .hover-underline-animation::after {
             content: ''; position: absolute; width: 100%; transform: scaleX(0); height: 1px; bottom: -4px; left: 0; background-color: #ffffff; transform-origin: bottom right; transition: transform 0.25s ease-out;
         }
         .hover-underline-animation:hover::after { transform: scaleX(1); transform-origin: bottom left; }
-        
+
         .faq-content {
             transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease-in-out;
             max-height: 0;
@@ -173,15 +173,19 @@
         .faq-icon { transition: transform 0.3s ease; }
         .faq-item.active .faq-icon { transform: rotate(180deg); }
     </style>
-    <link rel="icon" href="favicon.png" type="image/png">
+    <link rel="icon" href="/favicon.png" type="image/png">
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N9W74J6F"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
     </script>
+    <link rel="canonical" href="https://b2b.rechargelife.dk/faq.html">
+    <link rel="alternate" hreflang="da" href="https://b2b.rechargelife.dk/faq.html">
+    <link rel="alternate" hreflang="en" href="https://b2b.rechargelife.dk/en/faq.html">
+    <link rel="alternate" hreflang="x-default" href="https://b2b.rechargelife.dk/en/faq.html">
 </head>
-<body class="bg-[#FAF9F6] text-rl-black font-sans antialiased">
+<body data-alt-lang="/en/faq.html" class="bg-[#FAF9F6] text-rl-black font-sans antialiased">
 
 <!-- PARTIAL:DA-header -->
 <!-- ======= HEADER / NAVIGATION (DA) ======= -->
@@ -288,6 +292,7 @@
     })();
 </script>
 <!-- /PARTIAL:DA-header -->
+
     <!-- ======= HERO ======= -->
     <main>
         <section class="relative flex items-center min-h-[50vh] py-20 overflow-hidden bg-rl-darkblue">
@@ -296,7 +301,7 @@
             </div>
             <div class="container relative z-10 mx-auto px-6 pt-10 text-center">
                 <span class="inline-block text-xs font-semibold uppercase tracking-[0.2em] text-rl-darkblue bg-white px-4 py-1.5 rounded-full shadow-lg mb-6">
-                    Viden & Indsigt
+                    Viden &amp; Indsigt
                 </span>
                 <h1 class="font-serif text-5xl md:text-6xl text-white text-shadow-sm mb-6">Ofte stillede spørgsmål</h1>
                 <p class="text-white/80 text-lg md:text-xl font-light max-w-2xl mx-auto">
@@ -308,18 +313,18 @@
         <!-- ======= FAQ ACCORDION ======= -->
         <section class="py-20 bg-[#FAF9F6]">
             <div class="container mx-auto px-6 max-w-4xl">
-                
+
                 <div class="space-y-4">
-                    
+
                     <!-- Item 1 -->
                     <div class="faq-item bg-white border border-rl-lightbg rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition cursor-pointer">
                         <div class="px-6 py-5 flex items-center justify-between">
-                            <h3 class="font-semibold text-rl-darkblue text-lg">1. Hvor meget plads kræver et multiplace trykkammer?</h3>
+                            <h3 class="font-semibold text-rl-darkblue text-lg">1. Hvor meget plads kræver et trykkammer?</h3>
                             <svg class="faq-icon w-5 h-5 text-rl-taupe shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </div>
                         <div class="faq-content">
                             <div class="px-6 pb-6 text-sm text-rl-black/80 leading-relaxed border-t border-rl-lightbg/30 pt-4">
-                                Mindre end du tror. Vores mest populære model, det 1-personers <em>Zeugma</em>, kræver et rum på minimum 5,5 x 2,8 meter. Udstyret leveres modulært (max 790mm bredde) og kan bæres ind gennem almindelige døråbninger uden at skulle rive vægge ned. <a href="how-it-works.html" class="text-rl-darkblue underline hover:text-rl-taupe">Læs mere om installation her</a>.
+                                Mindre end du tror. Et 1-persons <em>Zeugma</em>-kammer kan ofte integreres i et rum på ca. 15 m², mens vores 4-personers <em>Mediterranean</em> multiplace-model typisk kræver et rum på minimum 5,5 × 2,8 meter. Udstyret leveres modulært (max 790 mm bredde) og kan bæres ind gennem almindelige døråbninger uden at skulle rive vægge ned. <a href="/how-it-works.html" class="text-rl-darkblue underline hover:text-rl-taupe">Læs mere om installation her</a>.
                             </div>
                         </div>
                     </div>
@@ -337,7 +342,7 @@
                         </div>
                     </div>
 
-<!-- Item 3 -->
+                    <!-- Item 3 -->
                     <div class="faq-item bg-white border border-rl-lightbg rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition cursor-pointer">
                         <div class="px-6 py-5 flex items-center justify-between">
                             <h3 class="font-semibold text-rl-darkblue text-lg">3. Hvor hurtigt er anlægget tjent hjem (ROI)?</h3>
@@ -345,19 +350,19 @@
                         </div>
                         <div class="faq-content">
                             <div class="px-6 pb-6 text-sm text-rl-black/80 leading-relaxed border-t border-rl-lightbg/30 pt-4">
-                                Det afhænger af jeres branche. For sportsklubber dækkes leasingydelsen ofte alene ved at halvere skadesperioden for én enkelt topspiller. For hoteller, fitnesscentre og klinikker kan et salg på blot 2–4 add-on sessioner om dagen eller en lille gruppe VIP-medlemmer dække driftsudgiften.
-                                
+                                Det afhænger af jeres branche. For sportsklubber vurderes leasingydelsen typisk op imod spillertilgængelighed og færre skadesdage i truppen. For hoteller, fitnesscentre og klinikker kan et salg på blot 2–4 add-on sessioner om dagen eller en lille gruppe VIP-medlemmer dække driftsudgiften.
+
                                 <div class="mt-4 flex flex-wrap gap-2">
-                                    <a href="sportsklubber.html#roi-beregner" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-rl-lightbg/40 text-rl-darkblue font-semibold text-xs hover:bg-rl-darkblue hover:text-white transition">
+                                    <a href="/sportsklubber.html#roi-beregner" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-rl-lightbg/40 text-rl-darkblue font-semibold text-xs hover:bg-rl-darkblue hover:text-white transition">
                                         ROI-beregner: Sportsklubber &rarr;
                                     </a>
-                                    <a href="medical.html#roi-beregner" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-rl-lightbg/40 text-rl-darkblue font-semibold text-xs hover:bg-rl-darkblue hover:text-white transition">
+                                    <a href="/medical.html#roi-beregner" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-rl-lightbg/40 text-rl-darkblue font-semibold text-xs hover:bg-rl-darkblue hover:text-white transition">
                                         ROI-beregner: Klinikker &rarr;
                                     </a>
-                                    <a href="bluezonefitness.html#roi-beregner" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-rl-lightbg/40 text-rl-darkblue font-semibold text-xs hover:bg-rl-darkblue hover:text-white transition">
+                                    <a href="/bluezonefitness.html#roi-beregner" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-rl-lightbg/40 text-rl-darkblue font-semibold text-xs hover:bg-rl-darkblue hover:text-white transition">
                                         ROI-beregner: Blue-Zone Fitness &rarr;
                                     </a>
-                                    <a href="hotel.html#roi-beregner" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-rl-lightbg/40 text-rl-darkblue font-semibold text-xs hover:bg-rl-darkblue hover:text-white transition">
+                                    <a href="/hotel.html#roi-beregner" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-rl-lightbg/40 text-rl-darkblue font-semibold text-xs hover:bg-rl-darkblue hover:text-white transition">
                                         ROI-beregner: Hoteller &amp; Spa &rarr;
                                     </a>
                                 </div>
@@ -451,14 +456,14 @@
                         </div>
                         <div class="faq-content">
                             <div class="px-6 pb-6 text-sm text-rl-black/80 leading-relaxed border-t border-rl-lightbg/30 pt-4">
-                                Udstyret er "industry standard" blandt verdenseliten. Det bruges i engelsk Premier League (f.eks. Manchester United), i NHL (Florida Panthers) og af globale longevity-pionerer som Bryan Johnson (Project Blueprint) og Gary Brecka. <br><br>
+                                Udstyret er anerkendt blandt verdenseliten. Det bruges i engelsk Premier League (f.eks. Manchester United), i NHL (Florida Panthers) og af globale longevity-pionerer som Bryan Johnson (Project Blueprint) og Gary Brecka. <br><br>
                                 Vil du vide mere om vores B2B-referencer? <button id="trigger-contact-from-faq" class="text-rl-darkblue underline hover:text-rl-taupe font-semibold">Kontakt os for en fuld præsentation</button>.
                             </div>
                         </div>
                     </div>
 
                 </div>
-                
+
                 <!-- Ekstra CTA -->
                 <div class="mt-16 text-center">
                     <p class="text-rl-taupe mb-6">Fandt du ikke det svar, du ledte efter?</p>
@@ -466,7 +471,7 @@
                         Skriv direkte til os her
                     </button>
                 </div>
-                
+
             </div>
         </section>
     </main>
@@ -740,6 +745,7 @@
     });
 </script>
 <!-- /PARTIAL:DA-footer -->
+
 <!-- PARTIAL:DA-modal -->
 <!-- ======= FAST "BLIV KONTAKTET" KNAP (DA) ======= -->
 <!-- Gemmes i: _partials/DA-modal.html -->
@@ -925,6 +931,7 @@
     });
 </script>
 <!-- /PARTIAL:DA-modal -->
+
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const faqItems = document.querySelectorAll('.faq-item');
