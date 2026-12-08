@@ -133,6 +133,48 @@
             transform: scaleX(1);
             transform-origin: bottom left;
         }
+
+        /* Scroll-unfolding for the 5 process steps */
+        #timeline-steps .timeline-step-card {
+            transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+        }
+        #timeline-steps .timeline-step-badge {
+            transition: transform 0.35s ease, background-color 0.35s ease, box-shadow 0.35s ease;
+        }
+        #timeline-steps .timeline-step-body {
+            display: grid;
+            grid-template-rows: 0fr;
+            opacity: 0;
+            transition: grid-template-rows 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+        }
+        #timeline-steps .timeline-step-body-inner {
+            overflow: hidden;
+        }
+        #timeline-steps .timeline-step.is-expanded .timeline-step-body {
+            grid-template-rows: 1fr;
+            opacity: 1;
+        }
+        #timeline-steps .timeline-step.is-expanded .timeline-step-card {
+            border-color: #013F58;
+            box-shadow: 0 14px 30px -10px rgba(1, 63, 88, 0.16);
+        }
+        #timeline-steps .timeline-step.is-expanded .timeline-step-badge {
+            transform: scale(1.06);
+            box-shadow: 0 10px 24px -6px rgba(1, 63, 88, 0.4);
+        }
+        #timeline-steps .timeline-step-chevron {
+            transition: transform 0.35s ease;
+        }
+        #timeline-steps .timeline-step.is-expanded .timeline-step-chevron {
+            transform: rotate(180deg);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            #timeline-steps .timeline-step-body {
+                grid-template-rows: 1fr;
+                opacity: 1;
+                transition: none;
+            }
+        }
     </style>
     <link rel="icon" href="/favicon.png" type="image/png">
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N9W74J6F"></script>
@@ -153,7 +195,7 @@
             <img src="/pictures/Recharge Life_Large_Transparent_Variant 1.png" alt="RechargeLife Logo" class="h-20 md:h-28 -ml-4 md:-ml-6 object-contain object-left transition-transform duration-300 group-hover:scale-105">
         </a>
 
-        <div class="hidden lg:flex items-center gap-8 font-medium text-sm text-white relative">
+        <div class="hidden lg:flex items-center gap-8 font-medium text-sm text-white relative" id="desktop-nav-links">
             <div class="group relative py-2" id="solutions-dropdown">
                 <button id="solutions-dropdown-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="solutions-dropdown-menu" class="flex items-center gap-1 hover-underline-animation focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded cursor-pointer">
                     Solutions
@@ -161,18 +203,18 @@
                 </button>
                 <div id="solutions-dropdown-menu" class="absolute top-full left-0 pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 z-50">
                     <div class="bg-white border border-rl-lightbg rounded-xl shadow-xl w-64 py-2 overflow-hidden flex flex-col">
-                        <a href="/en/sportsklubber.html" class="px-5 py-3 text-rl-darkblue hover:bg-rl-lightbg/50 focus:bg-rl-lightbg/50 focus:outline-none transition border-b border-rl-lightbg/30">Sports Clubs</a>
-                        <a href="/en/medical.html" class="px-5 py-3 text-rl-darkblue hover:bg-rl-lightbg/50 focus:bg-rl-lightbg/50 focus:outline-none transition border-b border-rl-lightbg/30">Medical Clinics</a>
-                        <a href="/en/bluezonefitness.html" class="px-5 py-3 text-rl-darkblue hover:bg-rl-lightbg/50 focus:bg-rl-lightbg/50 focus:outline-none transition border-b border-rl-lightbg/30">Blue-Zone Fitness</a>
-                        <a href="/en/hotel.html" class="px-5 py-3 text-rl-darkblue hover:bg-rl-lightbg/50 focus:bg-rl-lightbg/50 focus:outline-none transition">Hotels &amp; Conference</a>
+                        <a href="/en/sportsklubber.html" data-nav-link class="px-5 py-3 text-rl-darkblue hover:bg-rl-lightbg/50 focus:bg-rl-lightbg/50 focus:outline-none transition border-b border-rl-lightbg/30">Sports Clubs</a>
+                        <a href="/en/medical.html" data-nav-link class="px-5 py-3 text-rl-darkblue hover:bg-rl-lightbg/50 focus:bg-rl-lightbg/50 focus:outline-none transition border-b border-rl-lightbg/30">Medical Clinics</a>
+                        <a href="/en/bluezonefitness.html" data-nav-link class="px-5 py-3 text-rl-darkblue hover:bg-rl-lightbg/50 focus:bg-rl-lightbg/50 focus:outline-none transition border-b border-rl-lightbg/30">Blue-Zone Fitness</a>
+                        <a href="/en/hotel.html" data-nav-link class="px-5 py-3 text-rl-darkblue hover:bg-rl-lightbg/50 focus:bg-rl-lightbg/50 focus:outline-none transition">Hotels &amp; Conference</a>
                     </div>
                 </div>
             </div>
 
-            <a href="/en/how-it-works.html" class="hover-underline-animation">How It Works</a>
-            <a href="/en/finansiering.html" class="hover-underline-animation">Financing</a>
-            <a href="/en/about.html" class="hover-underline-animation">About RechargeLife</a>
-            <a href="/en/faq.html" class="hover-underline-animation">FAQ</a>
+            <a href="/en/how-it-works.html" data-nav-link class="hover-underline-animation">How It Works</a>
+            <a href="/en/finansiering.html" data-nav-link class="hover-underline-animation">Financing</a>
+            <a href="/en/about.html" data-nav-link class="hover-underline-animation">About RechargeLife</a>
+            <a href="/en/faq.html" data-nav-link class="hover-underline-animation">FAQ</a>
         </div>
 
         <div class="flex items-center gap-4 text-sm">
@@ -192,18 +234,62 @@
 
     <div id="mobile-menu" class="hidden absolute top-20 left-0 w-full bg-rl-darkblue border-t border-white/10 lg:hidden shadow-xl">
         <div class="flex flex-col px-6 py-4 space-y-1 text-white text-lg">
-            <a href="/en/sportsklubber.html" class="block py-3 border-b border-white/10">Sports Clubs</a>
-            <a href="/en/medical.html" class="block py-3 border-b border-white/10">Medical Clinics</a>
-            <a href="/en/bluezonefitness.html" class="block py-3 border-b border-white/10">Blue-Zone Fitness</a>
-            <a href="/en/hotel.html" class="block py-3 border-b border-white/10">Hotels &amp; Conference</a>
-            <a href="/en/how-it-works.html" class="block py-3 border-b border-white/10">How It Works</a>
-            <a href="/en/finansiering.html" class="block py-3 border-b border-white/10">Financing</a>
-            <a href="/en/about.html" class="block py-3 border-b border-white/10">About RechargeLife</a>
-            <a href="/en/faq.html" class="block py-3">FAQ</a>
+            <a href="/en/sportsklubber.html" data-mobile-nav-link class="block py-3 border-b border-white/10">Sports Clubs</a>
+            <a href="/en/medical.html" data-mobile-nav-link class="block py-3 border-b border-white/10">Medical Clinics</a>
+            <a href="/en/bluezonefitness.html" data-mobile-nav-link class="block py-3 border-b border-white/10">Blue-Zone Fitness</a>
+            <a href="/en/hotel.html" data-mobile-nav-link class="block py-3 border-b border-white/10">Hotels &amp; Conference</a>
+            <a href="/en/how-it-works.html" data-mobile-nav-link class="block py-3 border-b border-white/10">How It Works</a>
+            <a href="/en/finansiering.html" data-mobile-nav-link class="block py-3 border-b border-white/10">Financing</a>
+            <a href="/en/about.html" data-mobile-nav-link class="block py-3 border-b border-white/10">About RechargeLife</a>
+            <a href="/en/faq.html" data-mobile-nav-link class="block py-3">FAQ</a>
             <a id="mobile-lang-switcher" href="/" hreflang="da" lang="da" class="hidden py-3 border-t border-white/10 text-rl-lightblue font-semibold text-base">Skift til dansk (DA)</a>
         </div>
     </div>
 </header>
+<script>
+    (function highlightActiveNavEN() {
+        const normalizePath = (p) => {
+            if (!p) return '/en';
+            let clean = p.split('?')[0].split('#')[0].toLowerCase();
+            if (clean.endsWith('/index.html')) clean = clean.slice(0, -10) || '/';
+            if (clean.length > 1 && clean.endsWith('/')) clean = clean.slice(0, -1);
+            return clean || '/';
+        };
+
+        const current = normalizePath(window.location.pathname);
+        const solutionPaths = ['/en/sportsklubber.html', '/en/medical.html', '/en/bluezonefitness.html', '/en/hotel.html'];
+
+        // Desktop top-level & dropdown links
+        document.querySelectorAll('#desktop-nav-links a[data-nav-link]').forEach((link) => {
+            const target = normalizePath(link.getAttribute('href'));
+            if (target === current) {
+                link.setAttribute('aria-current', 'page');
+                if (link.closest('#solutions-dropdown-menu')) {
+                    link.classList.add('bg-rl-lightbg/60', 'font-semibold');
+                } else {
+                    link.classList.add('border-b-2', 'border-white', 'pb-1', 'font-semibold');
+                }
+            }
+        });
+
+        // Underline "Solutions" when viewing any of the 4 industry pages
+        if (solutionPaths.includes(current)) {
+            const solBtn = document.getElementById('solutions-dropdown-btn');
+            if (solBtn) {
+                solBtn.classList.add('border-b-2', 'border-white', 'pb-1', 'font-semibold');
+            }
+        }
+
+        // Mobile menu links
+        document.querySelectorAll('#mobile-menu a[data-mobile-nav-link]').forEach((link) => {
+            const target = normalizePath(link.getAttribute('href'));
+            if (target === current) {
+                link.setAttribute('aria-current', 'page');
+                link.classList.add('text-rl-lightblue', 'font-semibold', 'pl-3', 'border-l-2', 'border-rl-lightblue');
+            }
+        });
+    })();
+</script>
 <!-- /PARTIAL:EN-header -->
 
     <!-- ======= HERO SECTION ======= -->
@@ -230,7 +316,7 @@
             </div>
         </section>
 
-        <!-- ======= PROCESS TIMELINE ======= -->
+        <!-- ======= PROCESS TIMELINE (SCROLL-UNFOLDING) ======= -->
         <section class="py-20 bg-[#FAF9F6]">
             <div class="container mx-auto px-6 max-w-5xl">
 
@@ -239,75 +325,110 @@
                     <p class="text-rl-black/70 mt-4 text-lg">RechargeLife manages the entire rollout so you can stay focused on your core operations.</p>
                 </div>
 
-                <div class="space-y-12 relative">
+                <div id="timeline-steps" class="space-y-8 relative">
                     <!-- Vertical timeline line -->
                     <div class="hidden md:block absolute left-8 top-10 bottom-10 w-1 bg-rl-lightbg rounded"></div>
 
                     <!-- Step 1 -->
-                    <div class="flex flex-col md:flex-row gap-6 items-start relative">
-                        <div class="w-16 h-16 rounded-full bg-rl-darkblue text-white font-serif text-2xl flex items-center justify-center shrink-0 shadow-lg z-10 border-4 border-[#FAF9F6]">
+                    <div class="timeline-step is-expanded flex flex-col md:flex-row gap-6 items-start relative">
+                        <div class="timeline-step-badge w-16 h-16 rounded-full bg-rl-darkblue text-white font-serif text-2xl flex items-center justify-center shrink-0 shadow-lg z-10 border-4 border-[#FAF9F6]">
                             1
                         </div>
-                        <div class="bg-white p-8 rounded-3xl border border-rl-lightbg shadow-sm flex-grow">
-                            <h3 class="font-serif text-2xl text-rl-darkblue mb-3">Needs assessment &amp; business case</h3>
-                            <p class="text-rl-black/80 mb-4 leading-relaxed">We begin by mapping your guest, member, or patient flow. Is a 1-person <strong>Zeugma</strong> the right fit for private recovery, or is our most popular 4-person <strong>Mediterranean</strong> better suited to handle a starting lineup or spa group simultaneously?</p>
-                            <div class="bg-rl-lightbg/30 p-4 rounded-xl border border-rl-lightbg/50">
-                                <span class="font-semibold text-rl-darkblue text-sm uppercase tracking-wider block mb-1">Low-Risk Financing</span>
-                                <p class="text-sm text-rl-taupe">
-                                    We prepare a profitability projection based on a 36-month leasing model — avoiding heavy upfront CAPEX in favor of a predictable monthly OPEX.
-                                    <a href="/en/finansiering.html" class="text-rl-darkblue font-semibold underline hover:text-rl-taupe ml-1">Read more about financing →</a>
-                                </p>
+                        <div class="timeline-step-card bg-white p-8 rounded-3xl border border-rl-lightbg shadow-sm flex-grow w-full">
+                            <button type="button" class="timeline-step-toggle w-full flex items-center justify-between gap-4 text-left cursor-pointer focus:outline-none" aria-expanded="true">
+                                <h3 class="font-serif text-2xl text-rl-darkblue">Needs assessment &amp; business case</h3>
+                                <svg class="timeline-step-chevron w-5 h-5 text-rl-taupe shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div class="timeline-step-body">
+                                <div class="timeline-step-body-inner pt-3">
+                                    <p class="text-rl-black/80 mb-4 leading-relaxed">We begin by mapping your guest, member, or patient flow. Is a 1-person <strong>Zeugma</strong> the right fit for private recovery, or is our most popular 4-person <strong>Mediterranean</strong> better suited to handle a starting lineup or spa group simultaneously?</p>
+                                    <div class="bg-rl-lightbg/30 p-4 rounded-xl border border-rl-lightbg/50">
+                                        <span class="font-semibold text-rl-darkblue text-sm uppercase tracking-wider block mb-1">Low-Risk Financing</span>
+                                        <p class="text-sm text-rl-taupe">
+                                            We prepare a profitability projection based on a 36-month leasing model — avoiding heavy upfront CAPEX in favor of a predictable monthly OPEX.
+                                            <a href="/en/finansiering.html" class="text-rl-darkblue font-semibold underline hover:text-rl-taupe ml-1">Read more about financing →</a>
+                                        </p>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Step 2 -->
-                    <div class="flex flex-col md:flex-row gap-6 items-start relative">
-                        <div class="w-16 h-16 rounded-full bg-rl-darkblue text-white font-serif text-2xl flex items-center justify-center shrink-0 shadow-lg z-10 border-4 border-[#FAF9F6]">
+                    <div class="timeline-step flex flex-col md:flex-row gap-6 items-start relative">
+                        <div class="timeline-step-badge w-16 h-16 rounded-full bg-rl-darkblue text-white font-serif text-2xl flex items-center justify-center shrink-0 shadow-lg z-10 border-4 border-[#FAF9F6]">
                             2
                         </div>
-                        <div class="bg-white p-8 rounded-3xl border border-rl-lightbg shadow-sm flex-grow">
-                            <h3 class="font-serif text-2xl text-rl-darkblue mb-3">Pilot &amp; validation</h3>
-                            <p class="text-rl-black/80 mb-4 leading-relaxed">Want to validate reception in your club or clinic first? Before committing to a full lease, we offer a structured pilot program — either with a temporary setup on-site or by sending selected cases to our established clinic in Hillerød, Denmark.</p>
+                        <div class="timeline-step-card bg-white p-8 rounded-3xl border border-rl-lightbg shadow-sm flex-grow w-full">
+                            <button type="button" class="timeline-step-toggle w-full flex items-center justify-between gap-4 text-left cursor-pointer focus:outline-none" aria-expanded="false">
+                                <h3 class="font-serif text-2xl text-rl-darkblue">Pilot &amp; validation</h3>
+                                <svg class="timeline-step-chevron w-5 h-5 text-rl-taupe shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div class="timeline-step-body">
+                                <div class="timeline-step-body-inner pt-3">
+                                    <p class="text-rl-black/80 leading-relaxed">Want to validate reception in your club or clinic first? Before committing to a full lease, we offer a structured pilot program — either with a temporary setup on-site or by sending selected cases to our established clinic in Hillerød, Denmark.</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
                     <!-- Step 3 -->
-                    <div class="flex flex-col md:flex-row gap-6 items-start relative">
-                        <div class="w-16 h-16 rounded-full bg-rl-darkblue text-white font-serif text-2xl flex items-center justify-center shrink-0 shadow-lg z-10 border-4 border-[#FAF9F6]">
+                    <div class="timeline-step flex flex-col md:flex-row gap-6 items-start relative">
+                        <div class="timeline-step-badge w-16 h-16 rounded-full bg-rl-darkblue text-white font-serif text-2xl flex items-center justify-center shrink-0 shadow-lg z-10 border-4 border-[#FAF9F6]">
                             3
                         </div>
-                        <div class="bg-white p-8 rounded-3xl border border-rl-lightbg shadow-sm flex-grow">
-                            <h3 class="font-serif text-2xl text-rl-darkblue mb-3">Engineering &amp; production</h3>
-                            <p class="text-rl-black/80 mb-4 leading-relaxed">Once the agreement is signed, production begins while we prepare your room. A premium 4-person system requires surprisingly little infrastructure:</p>
-                            <ul class="space-y-2 mt-4 text-sm text-rl-taupe">
-                                <li class="flex items-center gap-2"><span class="text-rl-darkblue font-bold">✓</span> <strong class="text-rl-black">Space:</strong> From approx. 5.5 × 2.8 m (15.4 m²) depending on chamber model.</li>
-                                <li class="flex items-center gap-2"><span class="text-rl-darkblue font-bold">✓</span> <strong class="text-rl-black">Climate:</strong> Active ventilation / air conditioning in the room.</li>
-                                <li class="flex items-center gap-2"><span class="text-rl-darkblue font-bold">✓</span> <strong class="text-rl-black">Power:</strong> Connects to your existing electrical supply (specified to your site).</li>
-                            </ul>
+                        <div class="timeline-step-card bg-white p-8 rounded-3xl border border-rl-lightbg shadow-sm flex-grow w-full">
+                            <button type="button" class="timeline-step-toggle w-full flex items-center justify-between gap-4 text-left cursor-pointer focus:outline-none" aria-expanded="false">
+                                <h3 class="font-serif text-2xl text-rl-darkblue">Engineering &amp; production</h3>
+                                <svg class="timeline-step-chevron w-5 h-5 text-rl-taupe shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div class="timeline-step-body">
+                                <div class="timeline-step-body-inner pt-3">
+                                    <p class="text-rl-black/80 mb-4 leading-relaxed">Once the agreement is signed, production begins while we prepare your room. A premium 4-person system requires surprisingly little infrastructure:</p>
+                                    <ul class="space-y-2 mt-4 text-sm text-rl-taupe">
+                                        <li class="flex items-center gap-2"><span class="text-rl-darkblue font-bold">✓</span> <strong class="text-rl-black">Space:</strong> From approx. 5.5 × 2.8 m (15.4 m²) depending on chamber model.</li>
+                                        <li class="flex items-center gap-2"><span class="text-rl-darkblue font-bold">✓</span> <strong class="text-rl-black">Climate:</strong> Active ventilation / air conditioning in the room.</li>
+                                        <li class="flex items-center gap-2"><span class="text-rl-darkblue font-bold">✓</span> <strong class="text-rl-black">Power:</strong> Connects to your existing electrical supply (specified to your site).</li>
+                                    </ul>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
                     <!-- Step 4 -->
-                    <div class="flex flex-col md:flex-row gap-6 items-start relative">
-                        <div class="w-16 h-16 rounded-full bg-rl-darkblue text-white font-serif text-2xl flex items-center justify-center shrink-0 shadow-lg z-10 border-4 border-[#FAF9F6]">
+                    <div class="timeline-step flex flex-col md:flex-row gap-6 items-start relative">
+                        <div class="timeline-step-badge w-16 h-16 rounded-full bg-rl-darkblue text-white font-serif text-2xl flex items-center justify-center shrink-0 shadow-lg z-10 border-4 border-[#FAF9F6]">
                             4
                         </div>
-                        <div class="bg-white p-8 rounded-3xl border border-rl-lightbg shadow-sm flex-grow">
-                            <h3 class="font-serif text-2xl text-rl-darkblue mb-3">Staff training (IBUM)</h3>
-                            <p class="text-rl-black/80 leading-relaxed">Safety is our foundation. While your chamber is in production, we train your designated staff — including official certification under the <em>International Board of Undersea Medicine</em> (IBUM) and hands-on practice at our Hillerød clinic. Alternatively, our certified technicians can manage ongoing operations for you.</p>
+                        <div class="timeline-step-card bg-white p-8 rounded-3xl border border-rl-lightbg shadow-sm flex-grow w-full">
+                            <button type="button" class="timeline-step-toggle w-full flex items-center justify-between gap-4 text-left cursor-pointer focus:outline-none" aria-expanded="false">
+                                <h3 class="font-serif text-2xl text-rl-darkblue">Staff training (IBUM)</h3>
+                                <svg class="timeline-step-chevron w-5 h-5 text-rl-taupe shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div class="timeline-step-body">
+                                <div class="timeline-step-body-inner pt-3">
+                                    <p class="text-rl-black/80 leading-relaxed">Safety is our foundation. While your chamber is in production, we train your designated staff — including official certification under the <em>International Board of Undersea Medicine</em> (IBUM) and hands-on practice at our Hillerød clinic. Alternatively, our certified technicians can manage ongoing operations for you.</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
                     <!-- Step 5 -->
-                    <div class="flex flex-col md:flex-row gap-6 items-start relative">
-                        <div class="w-16 h-16 rounded-full bg-rl-darkblue text-white font-serif text-2xl flex items-center justify-center shrink-0 shadow-lg z-10 border-4 border-[#FAF9F6]">
+                    <div class="timeline-step flex flex-col md:flex-row gap-6 items-start relative">
+                        <div class="timeline-step-badge w-16 h-16 rounded-full bg-rl-darkblue text-white font-serif text-2xl flex items-center justify-center shrink-0 shadow-lg z-10 border-4 border-[#FAF9F6]">
                             5
                         </div>
-                        <div class="bg-white p-8 rounded-3xl border border-rl-lightbg shadow-sm flex-grow">
-                            <h3 class="font-serif text-2xl text-rl-darkblue mb-3">Modular installation (1–2 days)</h3>
-                            <p class="text-rl-black/80 mb-4 leading-relaxed">Forget tearing down walls or renting cranes. Our hard-shell steel and aluminum chambers from HPO.TECH are built with an innovative modular architecture.</p>
-                            <p class="text-sm text-rl-taupe">Even the 4-person <strong>Mediterranean</strong> arrives in sections no wider than 790 mm — passing easily through standard interior doorways and bolting securely together on-site. Full physical assembly and pressure calibration take just 1–2 days.</p>
+                        <div class="timeline-step-card bg-white p-8 rounded-3xl border border-rl-lightbg shadow-sm flex-grow w-full">
+                            <button type="button" class="timeline-step-toggle w-full flex items-center justify-between gap-4 text-left cursor-pointer focus:outline-none" aria-expanded="false">
+                                <h3 class="font-serif text-2xl text-rl-darkblue">Modular installation (1–2 days)</h3>
+                                <svg class="timeline-step-chevron w-5 h-5 text-rl-taupe shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div class="timeline-step-body">
+                                <div class="timeline-step-body-inner pt-3">
+                                    <p class="text-rl-black/80 mb-4 leading-relaxed">Forget tearing down walls or renting cranes. Our hard-shell steel and aluminum chambers from HPO.TECH are built with an innovative modular architecture.</p>
+                                    <p class="text-sm text-rl-taupe">Even the 4-person <strong>Mediterranean</strong> arrives in sections no wider than 790 mm — passing easily through standard interior doorways and bolting securely together on-site. Full physical assembly and pressure calibration take just 1–2 days.</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
@@ -917,6 +1038,51 @@
     });
 </script>
 <!-- /PARTIAL:EN-modal -->
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const steps = Array.from(document.querySelectorAll('#timeline-steps .timeline-step'));
+        if (!steps.length) return;
+
+        const setStepState = (step, expanded) => {
+            step.classList.toggle('is-expanded', expanded);
+            const btn = step.querySelector('.timeline-step-toggle');
+            if (btn) btn.setAttribute('aria-expanded', String(expanded));
+        };
+
+        // Click to manually toggle any step
+        steps.forEach((step) => {
+            const btn = step.querySelector('.timeline-step-toggle');
+            if (!btn) return;
+            btn.addEventListener('click', () => {
+                step.dataset.manualToggled = 'true';
+                const nextState = !step.classList.contains('is-expanded');
+                setStepState(step, nextState);
+            });
+        });
+
+        // Smoothly unfold each step on scroll
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting && !entry.target.dataset.manualToggled) {
+                        const idx = steps.indexOf(entry.target);
+                        setTimeout(() => {
+                            if (!entry.target.dataset.manualToggled) {
+                                setStepState(entry.target, true);
+                            }
+                        }, Math.max(0, idx) * 90);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.22, rootMargin: '0px 0px -60px 0px' });
+
+            steps.forEach((step) => observer.observe(step));
+        } else {
+            steps.forEach((step) => setStepState(step, true));
+        }
+    });
+</script>
 
 </body>
 </html>

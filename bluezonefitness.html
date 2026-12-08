@@ -149,7 +149,7 @@
             <img src="/pictures/Recharge Life_Large_Transparent_Variant 1.png" alt="RechargeLife Logo" class="h-20 md:h-28 -ml-4 md:-ml-6 object-contain object-left transition-transform duration-300 group-hover:scale-105">
         </a>
 
-        <div class="hidden lg:flex items-center gap-8 font-medium text-sm text-white relative">
+        <div class="hidden lg:flex items-center gap-8 font-medium text-sm text-white relative" id="desktop-nav-links">
             <div class="group relative py-2" id="solutions-dropdown">
                 <button id="solutions-dropdown-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="solutions-dropdown-menu" class="flex items-center gap-1 hover-underline-animation focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded cursor-pointer">
                     Løsninger
@@ -157,18 +157,18 @@
                 </button>
                 <div id="solutions-dropdown-menu" class="absolute top-full left-0 pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 z-50">
                     <div class="bg-white border border-rl-lightbg rounded-xl shadow-xl w-64 py-2 overflow-hidden flex flex-col">
-                        <a href="/sportsklubber.html" class="px-5 py-3 text-rl-darkblue hover:bg-rl-lightbg/50 focus:bg-rl-lightbg/50 focus:outline-none transition border-b border-rl-lightbg/30">Sportsklubber</a>
-                        <a href="/medical.html" class="px-5 py-3 text-rl-darkblue hover:bg-rl-lightbg/50 focus:bg-rl-lightbg/50 focus:outline-none transition border-b border-rl-lightbg/30">Medicinske klinikker</a>
-                        <a href="/bluezonefitness.html" class="px-5 py-3 text-rl-darkblue hover:bg-rl-lightbg/50 focus:bg-rl-lightbg/50 focus:outline-none transition border-b border-rl-lightbg/30">Blue-zone fitnesscentre</a>
-                        <a href="/hotel.html" class="px-5 py-3 text-rl-darkblue hover:bg-rl-lightbg/50 focus:bg-rl-lightbg/50 focus:outline-none transition">Hotel- og konferencecentre</a>
+                        <a href="/sportsklubber.html" data-nav-link class="px-5 py-3 text-rl-darkblue hover:bg-rl-lightbg/50 focus:bg-rl-lightbg/50 focus:outline-none transition border-b border-rl-lightbg/30">Sportsklubber</a>
+                        <a href="/medical.html" data-nav-link class="px-5 py-3 text-rl-darkblue hover:bg-rl-lightbg/50 focus:bg-rl-lightbg/50 focus:outline-none transition border-b border-rl-lightbg/30">Medicinske klinikker</a>
+                        <a href="/bluezonefitness.html" data-nav-link class="px-5 py-3 text-rl-darkblue hover:bg-rl-lightbg/50 focus:bg-rl-lightbg/50 focus:outline-none transition border-b border-rl-lightbg/30">Blue-zone fitnesscentre</a>
+                        <a href="/hotel.html" data-nav-link class="px-5 py-3 text-rl-darkblue hover:bg-rl-lightbg/50 focus:bg-rl-lightbg/50 focus:outline-none transition">Hotel- og konferencecentre</a>
                     </div>
                 </div>
             </div>
 
-            <a href="/how-it-works.html" class="hover-underline-animation">Hvordan det foregår</a>
-            <a href="/finansiering.html" class="hover-underline-animation">Finansiering</a>
-            <a href="/about.html" class="hover-underline-animation">Om RechargeLife</a>
-            <a href="/faq.html" class="hover-underline-animation">FAQ</a>
+            <a href="/how-it-works.html" data-nav-link class="hover-underline-animation">Hvordan det foregår</a>
+            <a href="/finansiering.html" data-nav-link class="hover-underline-animation">Finansiering</a>
+            <a href="/about.html" data-nav-link class="hover-underline-animation">Om RechargeLife</a>
+            <a href="/faq.html" data-nav-link class="hover-underline-animation">FAQ</a>
         </div>
 
         <div class="flex items-center gap-4 text-sm">
@@ -188,18 +188,62 @@
 
     <div id="mobile-menu" class="hidden absolute top-20 left-0 w-full bg-rl-darkblue border-t border-white/10 lg:hidden shadow-xl">
         <div class="flex flex-col px-6 py-4 space-y-1 text-white text-lg">
-            <a href="/sportsklubber.html" class="block py-3 border-b border-white/10">Sportsklubber</a>
-            <a href="/medical.html" class="block py-3 border-b border-white/10">Medicinske klinikker</a>
-            <a href="/bluezonefitness.html" class="block py-3 border-b border-white/10">Blue-zone fitnesscentre</a>
-            <a href="/hotel.html" class="block py-3 border-b border-white/10">Hotel- og konferencecentre</a>
-            <a href="/how-it-works.html" class="block py-3 border-b border-white/10">Hvordan det foregår</a>
-            <a href="/finansiering.html" class="block py-3 border-b border-white/10">Finansiering</a>
-            <a href="/about.html" class="block py-3 border-b border-white/10">Om RechargeLife</a>
-            <a href="/faq.html" class="block py-3">FAQ</a>
+            <a href="/sportsklubber.html" data-mobile-nav-link class="block py-3 border-b border-white/10">Sportsklubber</a>
+            <a href="/medical.html" data-mobile-nav-link class="block py-3 border-b border-white/10">Medicinske klinikker</a>
+            <a href="/bluezonefitness.html" data-mobile-nav-link class="block py-3 border-b border-white/10">Blue-zone fitnesscentre</a>
+            <a href="/hotel.html" data-mobile-nav-link class="block py-3 border-b border-white/10">Hotel- og konferencecentre</a>
+            <a href="/how-it-works.html" data-mobile-nav-link class="block py-3 border-b border-white/10">Hvordan det foregår</a>
+            <a href="/finansiering.html" data-mobile-nav-link class="block py-3 border-b border-white/10">Finansiering</a>
+            <a href="/about.html" data-mobile-nav-link class="block py-3 border-b border-white/10">Om RechargeLife</a>
+            <a href="/faq.html" data-mobile-nav-link class="block py-3">FAQ</a>
             <a id="mobile-lang-switcher" href="/en/" hreflang="en" lang="en" class="hidden py-3 border-t border-white/10 text-rl-lightblue font-semibold text-base">Switch to English (EN)</a>
         </div>
     </div>
 </header>
+<script>
+    (function highlightActiveNavDA() {
+        const normalizePath = (p) => {
+            if (!p) return '/';
+            let clean = p.split('?')[0].split('#')[0].toLowerCase();
+            if (clean.endsWith('/index.html')) clean = clean.slice(0, -10) || '/';
+            if (clean.length > 1 && clean.endsWith('/')) clean = clean.slice(0, -1);
+            return clean || '/';
+        };
+
+        const current = normalizePath(window.location.pathname);
+        const solutionPaths = ['/sportsklubber.html', '/medical.html', '/bluezonefitness.html', '/hotel.html'];
+
+        // Desktop top-level & dropdown links
+        document.querySelectorAll('#desktop-nav-links a[data-nav-link]').forEach((link) => {
+            const target = normalizePath(link.getAttribute('href'));
+            if (target === current) {
+                link.setAttribute('aria-current', 'page');
+                if (link.closest('#solutions-dropdown-menu')) {
+                    link.classList.add('bg-rl-lightbg/60', 'font-semibold');
+                } else {
+                    link.classList.add('border-b-2', 'border-white', 'pb-1', 'font-semibold');
+                }
+            }
+        });
+
+        // Understreg "Løsninger" når brugeren er på en af de 4 branchesider
+        if (solutionPaths.includes(current)) {
+            const solBtn = document.getElementById('solutions-dropdown-btn');
+            if (solBtn) {
+                solBtn.classList.add('border-b-2', 'border-white', 'pb-1', 'font-semibold');
+            }
+        }
+
+        // Mobilmenu links
+        document.querySelectorAll('#mobile-menu a[data-mobile-nav-link]').forEach((link) => {
+            const target = normalizePath(link.getAttribute('href'));
+            if (target === current) {
+                link.setAttribute('aria-current', 'page');
+                link.classList.add('text-rl-lightblue', 'font-semibold', 'pl-3', 'border-l-2', 'border-rl-lightblue');
+            }
+        });
+    })();
+</script>
 <!-- /PARTIAL:DA-header -->
 
     <!-- ======= HERO SECTION ======= -->

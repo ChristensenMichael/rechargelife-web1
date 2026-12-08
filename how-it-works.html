@@ -130,8 +130,50 @@
             transform: scaleX(1);
             transform-origin: bottom left;
         }
+
+        /* Scroll-udfoldning på de 5 procestrin */
+        #timeline-steps .timeline-step-card {
+            transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+        }
+        #timeline-steps .timeline-step-badge {
+            transition: transform 0.35s ease, background-color 0.35s ease, box-shadow 0.35s ease;
+        }
+        #timeline-steps .timeline-step-body {
+            display: grid;
+            grid-template-rows: 0fr;
+            opacity: 0;
+            transition: grid-template-rows 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+        }
+        #timeline-steps .timeline-step-body-inner {
+            overflow: hidden;
+        }
+        #timeline-steps .timeline-step.is-expanded .timeline-step-body {
+            grid-template-rows: 1fr;
+            opacity: 1;
+        }
+        #timeline-steps .timeline-step.is-expanded .timeline-step-card {
+            border-color: #013F58;
+            box-shadow: 0 14px 30px -10px rgba(1, 63, 88, 0.16);
+        }
+        #timeline-steps .timeline-step.is-expanded .timeline-step-badge {
+            transform: scale(1.06);
+            box-shadow: 0 10px 24px -6px rgba(1, 63, 88, 0.4);
+        }
+        #timeline-steps .timeline-step-chevron {
+            transition: transform 0.35s ease;
+        }
+        #timeline-steps .timeline-step.is-expanded .timeline-step-chevron {
+            transform: rotate(180deg);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            #timeline-steps .timeline-step-body {
+                grid-template-rows: 1fr;
+                opacity: 1;
+                transition: none;
+            }
+        }
     </style>
-    <link rel="icon" href="favicon.png" type="image/png">
+    <link rel="icon" href="/favicon.png" type="image/png">
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N9W74J6F"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
@@ -150,7 +192,7 @@
             <img src="/pictures/Recharge Life_Large_Transparent_Variant 1.png" alt="RechargeLife Logo" class="h-20 md:h-28 -ml-4 md:-ml-6 object-contain object-left transition-transform duration-300 group-hover:scale-105">
         </a>
 
-        <div class="hidden lg:flex items-center gap-8 font-medium text-sm text-white relative">
+        <div class="hidden lg:flex items-center gap-8 font-medium text-sm text-white relative" id="desktop-nav-links">
             <div class="group relative py-2" id="solutions-dropdown">
                 <button id="solutions-dropdown-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="solutions-dropdown-menu" class="flex items-center gap-1 hover-underline-animation focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded cursor-pointer">
                     Løsninger
@@ -158,18 +200,18 @@
                 </button>
                 <div id="solutions-dropdown-menu" class="absolute top-full left-0 pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 z-50">
                     <div class="bg-white border border-rl-lightbg rounded-xl shadow-xl w-64 py-2 overflow-hidden flex flex-col">
-                        <a href="/sportsklubber.html" class="px-5 py-3 text-rl-darkblue hover:bg-rl-lightbg/50 focus:bg-rl-lightbg/50 focus:outline-none transition border-b border-rl-lightbg/30">Sportsklubber</a>
-                        <a href="/medical.html" class="px-5 py-3 text-rl-darkblue hover:bg-rl-lightbg/50 focus:bg-rl-lightbg/50 focus:outline-none transition border-b border-rl-lightbg/30">Medicinske klinikker</a>
-                        <a href="/bluezonefitness.html" class="px-5 py-3 text-rl-darkblue hover:bg-rl-lightbg/50 focus:bg-rl-lightbg/50 focus:outline-none transition border-b border-rl-lightbg/30">Blue-zone fitnesscentre</a>
-                        <a href="/hotel.html" class="px-5 py-3 text-rl-darkblue hover:bg-rl-lightbg/50 focus:bg-rl-lightbg/50 focus:outline-none transition">Hotel- og konferencecentre</a>
+                        <a href="/sportsklubber.html" data-nav-link class="px-5 py-3 text-rl-darkblue hover:bg-rl-lightbg/50 focus:bg-rl-lightbg/50 focus:outline-none transition border-b border-rl-lightbg/30">Sportsklubber</a>
+                        <a href="/medical.html" data-nav-link class="px-5 py-3 text-rl-darkblue hover:bg-rl-lightbg/50 focus:bg-rl-lightbg/50 focus:outline-none transition border-b border-rl-lightbg/30">Medicinske klinikker</a>
+                        <a href="/bluezonefitness.html" data-nav-link class="px-5 py-3 text-rl-darkblue hover:bg-rl-lightbg/50 focus:bg-rl-lightbg/50 focus:outline-none transition border-b border-rl-lightbg/30">Blue-zone fitnesscentre</a>
+                        <a href="/hotel.html" data-nav-link class="px-5 py-3 text-rl-darkblue hover:bg-rl-lightbg/50 focus:bg-rl-lightbg/50 focus:outline-none transition">Hotel- og konferencecentre</a>
                     </div>
                 </div>
             </div>
 
-            <a href="/how-it-works.html" class="hover-underline-animation">Hvordan det foregår</a>
-            <a href="/finansiering.html" class="hover-underline-animation">Finansiering</a>
-            <a href="/about.html" class="hover-underline-animation">Om RechargeLife</a>
-            <a href="/faq.html" class="hover-underline-animation">FAQ</a>
+            <a href="/how-it-works.html" data-nav-link class="hover-underline-animation">Hvordan det foregår</a>
+            <a href="/finansiering.html" data-nav-link class="hover-underline-animation">Finansiering</a>
+            <a href="/about.html" data-nav-link class="hover-underline-animation">Om RechargeLife</a>
+            <a href="/faq.html" data-nav-link class="hover-underline-animation">FAQ</a>
         </div>
 
         <div class="flex items-center gap-4 text-sm">
@@ -189,18 +231,62 @@
 
     <div id="mobile-menu" class="hidden absolute top-20 left-0 w-full bg-rl-darkblue border-t border-white/10 lg:hidden shadow-xl">
         <div class="flex flex-col px-6 py-4 space-y-1 text-white text-lg">
-            <a href="/sportsklubber.html" class="block py-3 border-b border-white/10">Sportsklubber</a>
-            <a href="/medical.html" class="block py-3 border-b border-white/10">Medicinske klinikker</a>
-            <a href="/bluezonefitness.html" class="block py-3 border-b border-white/10">Blue-zone fitnesscentre</a>
-            <a href="/hotel.html" class="block py-3 border-b border-white/10">Hotel- og konferencecentre</a>
-            <a href="/how-it-works.html" class="block py-3 border-b border-white/10">Hvordan det foregår</a>
-            <a href="/finansiering.html" class="block py-3 border-b border-white/10">Finansiering</a>
-            <a href="/about.html" class="block py-3 border-b border-white/10">Om RechargeLife</a>
-            <a href="/faq.html" class="block py-3">FAQ</a>
+            <a href="/sportsklubber.html" data-mobile-nav-link class="block py-3 border-b border-white/10">Sportsklubber</a>
+            <a href="/medical.html" data-mobile-nav-link class="block py-3 border-b border-white/10">Medicinske klinikker</a>
+            <a href="/bluezonefitness.html" data-mobile-nav-link class="block py-3 border-b border-white/10">Blue-zone fitnesscentre</a>
+            <a href="/hotel.html" data-mobile-nav-link class="block py-3 border-b border-white/10">Hotel- og konferencecentre</a>
+            <a href="/how-it-works.html" data-mobile-nav-link class="block py-3 border-b border-white/10">Hvordan det foregår</a>
+            <a href="/finansiering.html" data-mobile-nav-link class="block py-3 border-b border-white/10">Finansiering</a>
+            <a href="/about.html" data-mobile-nav-link class="block py-3 border-b border-white/10">Om RechargeLife</a>
+            <a href="/faq.html" data-mobile-nav-link class="block py-3">FAQ</a>
             <a id="mobile-lang-switcher" href="/en/" hreflang="en" lang="en" class="hidden py-3 border-t border-white/10 text-rl-lightblue font-semibold text-base">Switch to English (EN)</a>
         </div>
     </div>
 </header>
+<script>
+    (function highlightActiveNavDA() {
+        const normalizePath = (p) => {
+            if (!p) return '/';
+            let clean = p.split('?')[0].split('#')[0].toLowerCase();
+            if (clean.endsWith('/index.html')) clean = clean.slice(0, -10) || '/';
+            if (clean.length > 1 && clean.endsWith('/')) clean = clean.slice(0, -1);
+            return clean || '/';
+        };
+
+        const current = normalizePath(window.location.pathname);
+        const solutionPaths = ['/sportsklubber.html', '/medical.html', '/bluezonefitness.html', '/hotel.html'];
+
+        // Desktop top-level & dropdown links
+        document.querySelectorAll('#desktop-nav-links a[data-nav-link]').forEach((link) => {
+            const target = normalizePath(link.getAttribute('href'));
+            if (target === current) {
+                link.setAttribute('aria-current', 'page');
+                if (link.closest('#solutions-dropdown-menu')) {
+                    link.classList.add('bg-rl-lightbg/60', 'font-semibold');
+                } else {
+                    link.classList.add('border-b-2', 'border-white', 'pb-1', 'font-semibold');
+                }
+            }
+        });
+
+        // Understreg "Løsninger" når brugeren er på en af de 4 branchesider
+        if (solutionPaths.includes(current)) {
+            const solBtn = document.getElementById('solutions-dropdown-btn');
+            if (solBtn) {
+                solBtn.classList.add('border-b-2', 'border-white', 'pb-1', 'font-semibold');
+            }
+        }
+
+        // Mobilmenu links
+        document.querySelectorAll('#mobile-menu a[data-mobile-nav-link]').forEach((link) => {
+            const target = normalizePath(link.getAttribute('href'));
+            if (target === current) {
+                link.setAttribute('aria-current', 'page');
+                link.classList.add('text-rl-lightblue', 'font-semibold', 'pl-3', 'border-l-2', 'border-rl-lightblue');
+            }
+        });
+    })();
+</script>
 <!-- /PARTIAL:DA-header -->
 
     <!-- ======= HERO SECTION ======= -->
@@ -227,7 +313,7 @@
             </div>
         </section>
 
-        <!-- ======= PROCESS TIMELINE ======= -->
+        <!-- ======= PROCESS TIMELINE (SCROLL-UDFOLDNING) ======= -->
         <section class="py-20 bg-[#FAF9F6]">
             <div class="container mx-auto px-6 max-w-5xl">
 
@@ -236,75 +322,110 @@
                     <p class="text-rl-black/70 mt-4 text-lg">RechargeLife håndterer hele forløbet, så I kan fokusere på jeres kernedrift.</p>
                 </div>
 
-                <div class="space-y-12 relative">
+                <div id="timeline-steps" class="space-y-8 relative">
                     <!-- Lodret tidslinje-streg -->
                     <div class="hidden md:block absolute left-8 top-10 bottom-10 w-1 bg-rl-lightbg rounded"></div>
 
                     <!-- Trin 1 -->
-                    <div class="flex flex-col md:flex-row gap-6 items-start relative">
-                        <div class="w-16 h-16 rounded-full bg-rl-darkblue text-white font-serif text-2xl flex items-center justify-center shrink-0 shadow-lg z-10 border-4 border-[#FAF9F6]">
+                    <div class="timeline-step is-expanded flex flex-col md:flex-row gap-6 items-start relative">
+                        <div class="timeline-step-badge w-16 h-16 rounded-full bg-rl-darkblue text-white font-serif text-2xl flex items-center justify-center shrink-0 shadow-lg z-10 border-4 border-[#FAF9F6]">
                             1
                         </div>
-                        <div class="bg-white p-8 rounded-3xl border border-rl-lightbg shadow-sm flex-grow">
-                            <h3 class="font-serif text-2xl text-rl-darkblue mb-3">Behovsanalyse og business case</h3>
-                            <p class="text-rl-black/80 mb-4 leading-relaxed">Vi starter med at kortlægge jeres gæste- eller patientflow. Skal I have et 1-personers <strong>Zeugma</strong> til eksklusiv recovery, eller er vores mest populære 4-personers <strong>Mediterranean</strong> bedre til at håndtere en hel startopstilling eller patientgruppe på én gang?</p>
-                            <div class="bg-rl-lightbg/30 p-4 rounded-xl border border-rl-lightbg/50">
-                                <span class="font-semibold text-rl-darkblue text-sm uppercase tracking-wider block mb-1">Risikofri Finansiering</span>
-                                <p class="text-sm text-rl-taupe">
-                                    Vi opstiller et rentabilitetsbudget baseret på en 36-måneders leasingmodel. I undgår tung kapitalbinding (CAPEX) og får en lav månedlig driftsudgift (OPEX).
-                                    <a href="finansiering.html" class="text-rl-darkblue font-semibold underline hover:text-rl-taupe ml-1">Læs mere om finansiering →</a>
-                                </p>
+                        <div class="timeline-step-card bg-white p-8 rounded-3xl border border-rl-lightbg shadow-sm flex-grow w-full">
+                            <button type="button" class="timeline-step-toggle w-full flex items-center justify-between gap-4 text-left cursor-pointer focus:outline-none" aria-expanded="true">
+                                <h3 class="font-serif text-2xl text-rl-darkblue">Behovsanalyse og business case</h3>
+                                <svg class="timeline-step-chevron w-5 h-5 text-rl-taupe shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div class="timeline-step-body">
+                                <div class="timeline-step-body-inner pt-3">
+                                    <p class="text-rl-black/80 mb-4 leading-relaxed">Vi starter med at kortlægge jeres gæste- eller patientflow. Skal I have et 1-personers <strong>Zeugma</strong> til eksklusiv recovery, eller er vores mest populære 4-personers <strong>Mediterranean</strong> bedre til at håndtere en hel startopstilling eller patientgruppe på én gang?</p>
+                                    <div class="bg-rl-lightbg/30 p-4 rounded-xl border border-rl-lightbg/50">
+                                        <span class="font-semibold text-rl-darkblue text-sm uppercase tracking-wider block mb-1">Risikofri Finansiering</span>
+                                        <p class="text-sm text-rl-taupe">
+                                            Vi opstiller et rentabilitetsbudget baseret på en 36-måneders leasingmodel. I undgår tung kapitalbinding (CAPEX) og får en lav månedlig driftsudgift (OPEX).
+                                            <a href="/finansiering.html" class="text-rl-darkblue font-semibold underline hover:text-rl-taupe ml-1">Læs mere om finansiering →</a>
+                                        </p>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Trin 2 -->
-                    <div class="flex flex-col md:flex-row gap-6 items-start relative">
-                        <div class="w-16 h-16 rounded-full bg-rl-darkblue text-white font-serif text-2xl flex items-center justify-center shrink-0 shadow-lg z-10 border-4 border-[#FAF9F6]">
+                    <div class="timeline-step flex flex-col md:flex-row gap-6 items-start relative">
+                        <div class="timeline-step-badge w-16 h-16 rounded-full bg-rl-darkblue text-white font-serif text-2xl flex items-center justify-center shrink-0 shadow-lg z-10 border-4 border-[#FAF9F6]">
                             2
                         </div>
-                        <div class="bg-white p-8 rounded-3xl border border-rl-lightbg shadow-sm flex-grow">
-                            <h3 class="font-serif text-2xl text-rl-darkblue mb-3">Pilot og afprøvning</h3>
-                            <p class="text-rl-black/80 mb-4 leading-relaxed">Er I i tvivl om modtagelsen i jeres klub eller klinik? Før I indgår den endelige leasingaftale, tilbyder vi et pilotforløb. I kan opsætte et af vores midlertidige anlæg, eller sende udvalgte personer til vores klinik i Hillerød, så I med egne øjne kan måle den kliniske effekt.</p>
+                        <div class="timeline-step-card bg-white p-8 rounded-3xl border border-rl-lightbg shadow-sm flex-grow w-full">
+                            <button type="button" class="timeline-step-toggle w-full flex items-center justify-between gap-4 text-left cursor-pointer focus:outline-none" aria-expanded="false">
+                                <h3 class="font-serif text-2xl text-rl-darkblue">Pilot og afprøvning</h3>
+                                <svg class="timeline-step-chevron w-5 h-5 text-rl-taupe shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div class="timeline-step-body">
+                                <div class="timeline-step-body-inner pt-3">
+                                    <p class="text-rl-black/80 leading-relaxed">Er I i tvivl om modtagelsen i jeres klub eller klinik? Før I indgår den endelige leasingaftale, tilbyder vi et pilotforløb. I kan opsætte et af vores midlertidige anlæg, eller sende udvalgte personer til vores klinik i Hillerød, så I med egne øjne kan måle den kliniske effekt.</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
                     <!-- Trin 3 -->
-                    <div class="flex flex-col md:flex-row gap-6 items-start relative">
-                        <div class="w-16 h-16 rounded-full bg-rl-darkblue text-white font-serif text-2xl flex items-center justify-center shrink-0 shadow-lg z-10 border-4 border-[#FAF9F6]">
+                    <div class="timeline-step flex flex-col md:flex-row gap-6 items-start relative">
+                        <div class="timeline-step-badge w-16 h-16 rounded-full bg-rl-darkblue text-white font-serif text-2xl flex items-center justify-center shrink-0 shadow-lg z-10 border-4 border-[#FAF9F6]">
                             3
                         </div>
-                        <div class="bg-white p-8 rounded-3xl border border-rl-lightbg shadow-sm flex-grow">
-                            <h3 class="font-serif text-2xl text-rl-darkblue mb-3">Projektering og produktion</h3>
-                            <p class="text-rl-black/80 mb-4 leading-relaxed">Når aftalen er indgået, sættes udstyret i produktion. I mellemtiden forbereder vi jeres lokaler. Et premium 4-personers anlæg kræver overraskende lidt.</p>
-                            <ul class="space-y-2 mt-4 text-sm text-rl-taupe">
-                                <li class="flex items-center gap-2"><span class="text-rl-darkblue font-bold">✓</span> <strong class="text-rl-black">Plads:</strong> Fra ca. 5,5x2,8 meter (15,4m²) afhængig af anlæggets størrelse.</li>
-                                <li class="flex items-center gap-2"><span class="text-rl-darkblue font-bold">✓</span> <strong class="text-rl-black">Klima:</strong> Rummet skal have aktiv ventilation/aircondition.</li>
-                                <li class="flex items-center gap-2"><span class="text-rl-darkblue font-bold">✓</span> <strong class="text-rl-black">Strøm:</strong> Tilsluttes jeres eksisterende strømnet (udstyret specificeres til lokationen).</li>
-                            </ul>
+                        <div class="timeline-step-card bg-white p-8 rounded-3xl border border-rl-lightbg shadow-sm flex-grow w-full">
+                            <button type="button" class="timeline-step-toggle w-full flex items-center justify-between gap-4 text-left cursor-pointer focus:outline-none" aria-expanded="false">
+                                <h3 class="font-serif text-2xl text-rl-darkblue">Projektering og produktion</h3>
+                                <svg class="timeline-step-chevron w-5 h-5 text-rl-taupe shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div class="timeline-step-body">
+                                <div class="timeline-step-body-inner pt-3">
+                                    <p class="text-rl-black/80 mb-4 leading-relaxed">Når aftalen er indgået, sættes udstyret i produktion. I mellemtiden forbereder vi jeres lokaler. Et premium 4-personers anlæg kræver overraskende lidt.</p>
+                                    <ul class="space-y-2 mt-4 text-sm text-rl-taupe">
+                                        <li class="flex items-center gap-2"><span class="text-rl-darkblue font-bold">✓</span> <strong class="text-rl-black">Plads:</strong> Fra ca. 5,5x2,8 meter (15,4m²) afhængig af anlæggets størrelse.</li>
+                                        <li class="flex items-center gap-2"><span class="text-rl-darkblue font-bold">✓</span> <strong class="text-rl-black">Klima:</strong> Rummet skal have aktiv ventilation/aircondition.</li>
+                                        <li class="flex items-center gap-2"><span class="text-rl-darkblue font-bold">✓</span> <strong class="text-rl-black">Strøm:</strong> Tilsluttes jeres eksisterende strømnet (udstyret specificeres til lokationen).</li>
+                                    </ul>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
                     <!-- Trin 4 -->
-                    <div class="flex flex-col md:flex-row gap-6 items-start relative">
-                        <div class="w-16 h-16 rounded-full bg-rl-darkblue text-white font-serif text-2xl flex items-center justify-center shrink-0 shadow-lg z-10 border-4 border-[#FAF9F6]">
+                    <div class="timeline-step flex flex-col md:flex-row gap-6 items-start relative">
+                        <div class="timeline-step-badge w-16 h-16 rounded-full bg-rl-darkblue text-white font-serif text-2xl flex items-center justify-center shrink-0 shadow-lg z-10 border-4 border-[#FAF9F6]">
                             4
                         </div>
-                        <div class="bg-white p-8 rounded-3xl border border-rl-lightbg shadow-sm flex-grow">
-                            <h3 class="font-serif text-2xl text-rl-darkblue mb-3">Uddannelse (IBUM)</h3>
-                            <p class="text-rl-black/80 leading-relaxed">Sikkerhed er vores fundament. Mens udstyret produceres, tilbyder vi at uddanne jeres udvalgte personale. Dette inkluderer officiel certificering under <em>International Board of Undersea Medicine</em> (IBUM) samt praktisk "hands-on" træning i vores egen klinik i Hillerød. Hvis I foretrækker det, kan vi også stå for den fulde, løbende drift med vores egne teknikere.</p>
+                        <div class="timeline-step-card bg-white p-8 rounded-3xl border border-rl-lightbg shadow-sm flex-grow w-full">
+                            <button type="button" class="timeline-step-toggle w-full flex items-center justify-between gap-4 text-left cursor-pointer focus:outline-none" aria-expanded="false">
+                                <h3 class="font-serif text-2xl text-rl-darkblue">Uddannelse (IBUM)</h3>
+                                <svg class="timeline-step-chevron w-5 h-5 text-rl-taupe shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div class="timeline-step-body">
+                                <div class="timeline-step-body-inner pt-3">
+                                    <p class="text-rl-black/80 leading-relaxed">Sikkerhed er vores fundament. Mens udstyret produceres, tilbyder vi at uddanne jeres udvalgte personale. Dette inkluderer officiel certificering under <em>International Board of Undersea Medicine</em> (IBUM) samt praktisk "hands-on" træning i vores egen klinik i Hillerød. Hvis I foretrækker det, kan vi også stå for den fulde, løbende drift med vores egne teknikere.</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
                     <!-- Trin 5 -->
-                    <div class="flex flex-col md:flex-row gap-6 items-start relative">
-                        <div class="w-16 h-16 rounded-full bg-rl-darkblue text-white font-serif text-2xl flex items-center justify-center shrink-0 shadow-lg z-10 border-4 border-[#FAF9F6]">
+                    <div class="timeline-step flex flex-col md:flex-row gap-6 items-start relative">
+                        <div class="timeline-step-badge w-16 h-16 rounded-full bg-rl-darkblue text-white font-serif text-2xl flex items-center justify-center shrink-0 shadow-lg z-10 border-4 border-[#FAF9F6]">
                             5
                         </div>
-                        <div class="bg-white p-8 rounded-3xl border border-rl-lightbg shadow-sm flex-grow">
-                            <h3 class="font-serif text-2xl text-rl-darkblue mb-3">Modulær installation (1-2 dage)</h3>
-                            <p class="text-rl-black/80 mb-4 leading-relaxed">Glem alt om at rive vægge ned eller leje dyre kraner. Vores hard-shell stål- og aluminiumskamre fra HPO.TECH er bygget i et innovativt, modulært design.</p>
-                            <p class="text-sm text-rl-taupe">Selv det store 4-personers <strong>Mediterranean</strong>-kammer ankommer i sektioner, der maksimalt måler 790 mm i bredden. Det betyder, at modulerne kan bæres ind gennem helt almindelige indvendige døråbninger og boltes sikkert sammen på stedet. Hele den fysiske installation og kalibrering er overstået på 1-2 dage.</p>
+                        <div class="timeline-step-card bg-white p-8 rounded-3xl border border-rl-lightbg shadow-sm flex-grow w-full">
+                            <button type="button" class="timeline-step-toggle w-full flex items-center justify-between gap-4 text-left cursor-pointer focus:outline-none" aria-expanded="false">
+                                <h3 class="font-serif text-2xl text-rl-darkblue">Modulær installation (1-2 dage)</h3>
+                                <svg class="timeline-step-chevron w-5 h-5 text-rl-taupe shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div class="timeline-step-body">
+                                <div class="timeline-step-body-inner pt-3">
+                                    <p class="text-rl-black/80 mb-4 leading-relaxed">Glem alt om at rive vægge ned eller leje dyre kraner. Vores hard-shell stål- og aluminiumskamre fra HPO.TECH er bygget i et innovativt, modulært design.</p>
+                                    <p class="text-sm text-rl-taupe">Selv det store 4-personers <strong>Mediterranean</strong>-kammer ankommer i sektioner, der maksimalt måler 790 mm i bredden. Det betyder, at modulerne kan bæres ind gennem helt almindelige indvendige døråbninger og boltes sikkert sammen på stedet. Hele den fysiske installation og kalibrering er overstået på 1-2 dage.</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
@@ -918,6 +1039,51 @@
     });
 </script>
 <!-- /PARTIAL:DA-modal -->
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const steps = Array.from(document.querySelectorAll('#timeline-steps .timeline-step'));
+        if (!steps.length) return;
+
+        const setStepState = (step, expanded) => {
+            step.classList.toggle('is-expanded', expanded);
+            const btn = step.querySelector('.timeline-step-toggle');
+            if (btn) btn.setAttribute('aria-expanded', String(expanded));
+        };
+
+        // Klik for manuelt at åbne/lukke et trin
+        steps.forEach((step) => {
+            const btn = step.querySelector('.timeline-step-toggle');
+            if (!btn) return;
+            btn.addEventListener('click', () => {
+                step.dataset.manualToggled = 'true';
+                const nextState = !step.classList.contains('is-expanded');
+                setStepState(step, nextState);
+            });
+        });
+
+        // Fold glidende ud ved scroll ned gennem siden
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting && !entry.target.dataset.manualToggled) {
+                        const idx = steps.indexOf(entry.target);
+                        setTimeout(() => {
+                            if (!entry.target.dataset.manualToggled) {
+                                setStepState(entry.target, true);
+                            }
+                        }, Math.max(0, idx) * 90);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.22, rootMargin: '0px 0px -60px 0px' });
+
+            steps.forEach((step) => observer.observe(step));
+        } else {
+            steps.forEach((step) => setStepState(step, true));
+        }
+    });
+</script>
 
 </body>
 </html>
