@@ -1,0 +1,59 @@
+<!-- ======= HEADER / NAVIGATION (EN) ======= -->
+<!-- Saved in: _partials/EN-header.html -->
+<header class="bg-rl-darkblue shadow-md sticky top-0 z-50 border-b border-rl-darkblue/50 h-20 flex items-center">
+    <nav class="container mx-auto px-6 flex items-center justify-between w-full" aria-label="Main navigation">
+        <a href="/en/" class="flex items-center group py-2" aria-label="RechargeLife B2B home">
+            <img src="/pictures/Recharge Life_Large_Transparent_Variant 1.png" alt="RechargeLife Logo" class="h-20 md:h-28 -ml-4 md:-ml-6 object-contain object-left transition-transform duration-300 group-hover:scale-105">
+        </a>
+
+        <div class="hidden lg:flex items-center gap-8 font-medium text-sm text-white relative">
+            <div class="group relative py-2" id="solutions-dropdown">
+                <button id="solutions-dropdown-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="solutions-dropdown-menu" class="flex items-center gap-1 hover-underline-animation focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded cursor-pointer">
+                    Solutions
+                    <svg class="w-4 h-4 transition-transform group-hover:rotate-180 group-focus-within:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div id="solutions-dropdown-menu" class="absolute top-full left-0 pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 z-50">
+                    <div class="bg-white border border-rl-lightbg rounded-xl shadow-xl w-64 py-2 overflow-hidden flex flex-col">
+                        <a href="/en/sportsklubber.html" class="px-5 py-3 text-rl-darkblue hover:bg-rl-lightbg/50 focus:bg-rl-lightbg/50 focus:outline-none transition border-b border-rl-lightbg/30">Sports Clubs</a>
+                        <a href="/en/medical.html" class="px-5 py-3 text-rl-darkblue hover:bg-rl-lightbg/50 focus:bg-rl-lightbg/50 focus:outline-none transition border-b border-rl-lightbg/30">Medical Clinics</a>
+                        <a href="/en/bluezonefitness.html" class="px-5 py-3 text-rl-darkblue hover:bg-rl-lightbg/50 focus:bg-rl-lightbg/50 focus:outline-none transition border-b border-rl-lightbg/30">Blue-Zone Fitness</a>
+                        <a href="/en/hotel.html" class="px-5 py-3 text-rl-darkblue hover:bg-rl-lightbg/50 focus:bg-rl-lightbg/50 focus:outline-none transition">Hotels &amp; Conference</a>
+                    </div>
+                </div>
+            </div>
+
+            <a href="/en/how-it-works.html" class="hover-underline-animation">How It Works</a>
+            <a href="/en/finansiering.html" class="hover-underline-animation">Financing</a>
+            <a href="/en/about.html" class="hover-underline-animation">About RechargeLife</a>
+            <a href="/en/faq.html" class="hover-underline-animation">FAQ</a>
+        </div>
+
+        <div class="flex items-center gap-4 text-sm">
+            <!-- Smart language switcher: Hidden by default. Activated automatically by EN-footer.html when <body data-alt-lang="/..."> is set -->
+            <a id="lang-switcher" href="/" hreflang="da" lang="da" title="Skift til dansk" class="hidden items-center gap-1.5 text-white font-semibold border border-white/30 rounded-full px-3 py-1.5 bg-transparent hover:bg-white/10 transition">
+                <span>DA</span>
+                <span class="text-white/60 text-xs">/ EN</span>
+            </a>
+
+            <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" class="lg:hidden text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded ml-2 p-1">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <div id="mobile-menu" class="hidden absolute top-20 left-0 w-full bg-rl-darkblue border-t border-white/10 lg:hidden shadow-xl">
+        <div class="flex flex-col px-6 py-4 space-y-1 text-white text-lg">
+            <a href="/en/sportsklubber.html" class="block py-3 border-b border-white/10">Sports Clubs</a>
+            <a href="/en/medical.html" class="block py-3 border-b border-white/10">Medical Clinics</a>
+            <a href="/en/bluezonefitness.html" class="block py-3 border-b border-white/10">Blue-Zone Fitness</a>
+            <a href="/en/hotel.html" class="block py-3 border-b border-white/10">Hotels &amp; Conference</a>
+            <a href="/en/how-it-works.html" class="block py-3 border-b border-white/10">How It Works</a>
+            <a href="/en/finansiering.html" class="block py-3 border-b border-white/10">Financing</a>
+            <a href="/en/about.html" class="block py-3 border-b border-white/10">About RechargeLife</a>
+            <a href="/en/faq.html" class="block py-3">FAQ</a>
+            <a id="mobile-lang-switcher" href="/" hreflang="da" lang="da" class="hidden py-3 border-t border-white/10 text-rl-lightblue font-semibold text-base">Skift til dansk (DA)</a>
+        </div>
+    </div>
+</header>
